@@ -46,6 +46,7 @@ AGENTS.md
 *.stl
 *.ply
 *.usdz
+!public/logo/*.glb
 
 # vercel
 .vercel
