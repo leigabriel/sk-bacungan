@@ -1,7 +1,7 @@
 .site-footer {
   position: relative;
   display: flex;
-  min-height: 100svh;
+  min-height: 80svh;
   flex-direction: column;
   justify-content: space-between;
   gap: clamp(2rem, 5vh, 4rem);
@@ -11,6 +11,7 @@
   padding: calc(var(--header-height) + clamp(1.25rem, 3vh, 2.5rem))
     var(--page-pad) clamp(1.1rem, 2.2vh, 1.75rem);
   background: #f7f7f7;
+  border-top: 1px solid var(--line);
   color: #232323;
   container-type: inline-size;
   overflow: clip;
@@ -30,7 +31,7 @@
 .site-footer-column-title {
   margin: 0 0 clamp(0.75rem, 1.2vw, 1.15rem);
   color: #6f6f6a;
-  font-family: "Geist Pixel", monospace;
+  font-family: var(--font-body);
   font-size: clamp(0.64rem, 0.72vw, 0.72rem);
   font-weight: 400;
   letter-spacing: 0.03em;
@@ -49,7 +50,7 @@
 .site-footer-column a {
   display: inline-block;
   color: #232323;
-  font-family: "Geist Pixel", monospace;
+  font-family: var(--font-body);
   font-size: clamp(0.82rem, 1.05vw, 1rem);
   line-height: 1.4;
   transition: opacity 160ms ease;
@@ -82,8 +83,8 @@
 .site-footer-word {
   width: 100%;
   margin: 0;
-  font-family: "Gravelands", Impact, sans-serif;
-  font-size: 20.5cqw;
+  font-family: var(--font-title);
+  font-size: 15cqw;
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 0.8;
@@ -176,7 +177,7 @@
   gap: 1rem;
   flex-wrap: wrap;
   color: #6f6f6a;
-  font-family: "Geist Pixel", monospace;
+  font-family: var(--font-body);
   font-size: clamp(0.68rem, 0.8vw, 0.8rem);
   letter-spacing: 0.03em;
   line-height: 1.2;
@@ -214,11 +215,11 @@
   }
 
   .site-footer-word {
-    font-size: 21cqw;
+    font-size: 15cqw;
   }
 
   .site-footer-glow {
-    font-size: 21cqw;
+    font-size: 15cqw;
   }
 
   .site-footer-meta {

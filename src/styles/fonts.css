@@ -1,15 +1,13 @@
 @font-face {
-  font-family: "Geist Pixel";
-  src: url("/fonts/geist-pixel.ttf") format("truetype");
-  font-style: normal;
+  font-family: "Moraic";
+  src: url("../../public/font/moraic.otf") format("opentype");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Gravelands";
-  src: url("/fonts/gravelands.ttf") format("truetype");
-  font-style: normal;
+  font-family: "Helvetica Local";
+  src: url("../../public/font/helvetica.otf") format("opentype");
   font-weight: 400;
   font-display: swap;
 }

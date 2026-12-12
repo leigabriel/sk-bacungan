@@ -1,11 +1,9 @@
-import { HomeArchive } from "@/components/sections/HomeArchive";
-import { HomeCategories } from "@/components/sections/HomeCategories";
+import { HomeCouncil } from "@/components/sections/HomeCouncil";
 import { HomeHero } from "@/components/sections/HomeHero";
-import { HomeModel } from "@/components/sections/HomeModel";
+import { HomePrograms } from "@/components/sections/HomePrograms";
 import { HomeSignature } from "@/components/sections/HomeSignature";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { HomeMotion } from "@/components/motion/HomeMotion";
 import { PageMotion } from "@/components/motion/PageMotion";
 
 export default function Home() {
@@ -14,11 +12,9 @@ export default function Home() {
       <SiteHeader />
       <HomeHero />
       <HomeSignature />
-      <HomeArchive />
-      <HomeCategories />
+      <HomePrograms />
+      <HomeCouncil />
       <SiteFooter />
-      <HomeModel />
-      <HomeMotion />
       <PageMotion />
     </main>
   );

@@ -1,5 +1,12 @@
-# Kubo
+# SK Barangay Bacungan
 
-![Kubo](public/kubo-og.png)
+The official website project of the Sangguniang Kabataan (SK) of Barangay Bacungan, Naujan, Oriental Mindoro.
 
-Kubo is a creative digital space for discovering, organizing, and exploring digital assets through a simple, immersive experience.
+## About
+
+The Sangguniang Kabataan is the youth council of the barangay. It represents young people aged 15 to 30, and plans programs in education, health, sports, the environment, and community service.
+
+## Pages
+
+- **Home** – an introduction to SK Bacungan, its areas of focus, and how the council is organized.
+- **About** – who we are, how we work, and what guides us.
