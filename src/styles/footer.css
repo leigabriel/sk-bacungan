@@ -84,10 +84,11 @@
   width: 100%;
   margin: 0;
   font-family: var(--font-title);
-  font-size: 15cqw;
+  font-size: 8.6cqw;
   font-weight: 400;
   letter-spacing: -0.02em;
-  line-height: 0.8;
+  line-height: 0.95;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -215,11 +216,11 @@
   }
 
   .site-footer-word {
-    font-size: 15cqw;
+    font-size: 8.6cqw;
   }
 
   .site-footer-glow {
-    font-size: 15cqw;
+    font-size: 8.6cqw;
   }
 
   .site-footer-meta {

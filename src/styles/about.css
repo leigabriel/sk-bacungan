@@ -30,7 +30,7 @@
 .about-hero-word {
   margin: 0;
   margin-left: -0.03em;
-  margin-bottom: -0.08em;
+  margin-bottom: 0.2em;
   width: 100%;
   color: var(--ink);
   font-family: var(--font-title);
