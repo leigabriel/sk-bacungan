@@ -3,7 +3,7 @@ import { PlaceholderPage } from "@/components/pages/PlaceholderPage";
 
 export const metadata: Metadata = {
   title: "Login — SK Barangay Bacungan",
-  description: "Hindi pa bukas ang mga account.",
+  description: "Accounts are not open yet.",
 };
 
 export default function LoginPage() {

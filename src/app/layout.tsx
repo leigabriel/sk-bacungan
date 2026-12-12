@@ -13,12 +13,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "SK Barangay Bacungan",
   description:
-    "Sangguniang Kabataan ng Barangay Bacungan, Naujan, Oriental Mindoro.",
+    "Sangguniang Kabataan of Barangay Bacungan, Naujan, Oriental Mindoro.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fil">
+    <html lang="en">
       <body>
         <SmoothScroll>
           <PageTransition />

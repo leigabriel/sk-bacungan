@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PlaceholderPage } from "@/components/pages/PlaceholderPage";
 
 export const metadata: Metadata = {
-  title: "Transparensiya — SK Barangay Bacungan",
-  description: "Dito makikita ang mga plano, badyet, at ulat ng SK.",
+  title: "Transparency — SK Barangay Bacungan",
+  description: "Plans, budgets, and reports of the SK will be found here.",
 };
 
 export default function TransparencyPage() {

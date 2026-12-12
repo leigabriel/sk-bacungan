@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PlaceholderPage } from "@/components/pages/PlaceholderPage";
 
 export const metadata: Metadata = {
-  title: "Mga Opisyal — SK Barangay Bacungan",
-  description: "Ang mga opisyal ng Sangguniang Kabataan ng Barangay Bacungan.",
+  title: "Officials — SK Barangay Bacungan",
+  description: "The officials of the Sangguniang Kabataan of Barangay Bacungan.",
 };
 
 export default function OfficialsPage() {

@@ -7,9 +7,9 @@ import { HeroWord } from "@/components/pages/HeroWord";
 import { T } from "@/components/T";
 
 export const metadata: Metadata = {
-  title: "Tungkol sa Amin — SK Barangay Bacungan",
+  title: "About Us — SK Barangay Bacungan",
   description:
-    "Tungkol sa Sangguniang Kabataan ng Barangay Bacungan, Naujan, Oriental Mindoro.",
+    "About the Sangguniang Kabataan of Barangay Bacungan, Naujan, Oriental Mindoro.",
 };
 
 const columns = [

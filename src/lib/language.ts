@@ -9,15 +9,15 @@ let current: Language | undefined;
 function getSnapshot(): Language {
   if (current) return current;
   try {
-    current = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "tl";
+    current = localStorage.getItem(STORAGE_KEY) === "tl" ? "tl" : "en";
   } catch {
-    current = "tl";
+    current = "en";
   }
   return current;
 }
 
 function getServerSnapshot(): Language {
-  return "tl";
+  return "en";
 }
 
 function subscribe(listener: () => void) {
