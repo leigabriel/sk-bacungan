@@ -50,7 +50,6 @@ export function SiteFooter() {
 
       <div className="site-footer-meta">
         <p>Copyright © 2026 SK Barangay Bacungan</p>
-        <p>Website by Lei Gabriel</p>
         <p>
           <LegalLink document="terms">Terms</LegalLink> ·{" "}
           <LegalLink document="privacy">Privacy</LegalLink>
