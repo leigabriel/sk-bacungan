@@ -108,7 +108,7 @@ export function HomeHero() {
   return (
     <section
       ref={ref}
-      className="home-hero"
+      className="home-hero hero-gradient"
       data-hero-state="pending"
       aria-labelledby="hero-title"
     >

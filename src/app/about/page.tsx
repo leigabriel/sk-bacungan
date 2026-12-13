@@ -108,7 +108,7 @@ export default function AboutPage() {
       <AboutMotion />
 
       {/* Hero — massive page wordmark, no imagery */}
-      <section className="about-hero" aria-labelledby="about-title">
+      <section className="about-hero hero-gradient" aria-labelledby="about-title">
         <p className="about-kicker">Sangguniang Kabataan</p>
         <HeroWord id="about-title" text="About" />
         <div className="about-rule" />

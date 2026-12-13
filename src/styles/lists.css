@@ -6,7 +6,7 @@
 
 .thumb {
   aspect-ratio: 1;
-  background: linear-gradient(145deg, #ffe27a, #ff9a9a 55%, #9dbdff);
+  background: linear-gradient(145deg, #ff9a9a, #c7a6e8 55%, #9dbdff);
 }
 
 /* Announcements: ruled event list */
@@ -120,6 +120,16 @@
 
 .event-body p {
   margin: 0;
+}
+
+.events-head.hero-gradient {
+  margin-bottom: 8rem;
+  border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+/* The section adds space above this heading, so the band reaches further up. */
+.events-head.hero-gradient::before {
+  top: -18rem;
 }
 
 /* Blogs: oversized heading and three-column entries */

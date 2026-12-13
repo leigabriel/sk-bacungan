@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function TransparencyPage() {
   return (
     <PageShell>
-      <section className="about-hero" data-intro>
+      <section className="about-hero hero-gradient" data-intro>
         <p className="about-kicker">Sangguniang Kabataan</p>
         <HeroWord id="page-title" text="Transparency" />
         <div className="about-rule" />

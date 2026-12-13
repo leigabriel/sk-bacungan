@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BlogsPage() {
   return (
     <PageShell>
-      <header className="blog-head" data-intro>
+      <header className="blog-head hero-gradient" data-intro>
         <p aria-hidden="true">({posts.length})</p>
         <h1>Blogs</h1>
       </header>

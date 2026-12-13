@@ -18,9 +18,12 @@ export default function AnnouncementsPage() {
   return (
     <PageShell>
       <h1 className="sr-only">Announcements and events</h1>
-      {groups.map((group) => (
+      {groups.map((group, index) => (
         <section className="events" key={group.heading}>
-          <header className="events-head" data-reveal>
+          <header
+            className={`events-head${index === 0 ? " hero-gradient" : ""}`}
+            data-reveal
+          >
             <p>{group.heading}</p>
             <h2>{group.title}</h2>
           </header>

@@ -7,7 +7,7 @@
   padding: var(--page-pad);
   padding-top: 0;
   background-color: #ffffff;
-  background-image: var(--page-gradient);
+  isolation: isolate;
 }
 
 /* Hero */
