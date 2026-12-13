@@ -55,8 +55,9 @@
 .login-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   height: 2.75rem;
-  padding: 0 1rem;
+  padding: 0 1.1rem;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 999px;
   background: #f7f7f7;
@@ -64,11 +65,14 @@
   font-size: 0.82rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .login-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+  background: var(--ink);
+  color: #f7f7f7;
 }
 
 .primary-navigation {

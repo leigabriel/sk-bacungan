@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowLeft, Language, UserAdd, UserEdit, Users } from "reicon-react";
 import { useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { T } from "@/components/T";
 import { LegalLink } from "@/components/ui/LegalLink";
@@ -13,9 +14,9 @@ import {
 type Mode = "login" | "register";
 
 const steps = [
-  { tl: "Gumawa ng account", en: "Create your account" },
-  { tl: "Kumpletuhin ang profile", en: "Complete your profile" },
-  { tl: "Sumali sa mga programa", en: "Join youth programs" },
+  { Icon: UserAdd, tl: "Gumawa ng account", en: "Create your account" },
+  { Icon: UserEdit, tl: "Kumpletuhin ang profile", en: "Complete your profile" },
+  { Icon: Users, tl: "Sumali sa mga programa", en: "Join youth programs" },
 ];
 
 type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -58,10 +59,12 @@ export function AuthScreen() {
             />
           </p>
           <ol className="auth-steps">
-            {steps.map((step, index) => (
-              <li key={step.en}>
-                <span>{index + 1}</span>
-                <T {...step} />
+            {steps.map(({ Icon, tl, en }) => (
+              <li key={en}>
+                <span aria-hidden="true">
+                  <Icon size={20} />
+                </span>
+                <T tl={tl} en={en} />
               </li>
             ))}
           </ol>
@@ -70,7 +73,9 @@ export function AuthScreen() {
 
       <section className="auth-panel" aria-labelledby="auth-title">
         <div className="auth-top">
-          <Link href="/">← Home</Link>
+          <Link href="/" className="auth-back" aria-label="Back to Home">
+            <ArrowLeft size={20} aria-hidden="true" />
+          </Link>
           <button
             type="button"
             onClick={() => setLanguage(language === "en" ? "tl" : "en")}
@@ -78,6 +83,7 @@ export function AuthScreen() {
               language === "en" ? "Lumipat sa Filipino" : "Switch to English"
             }
           >
+            <Language size={20} aria-hidden="true" />
             {language === "en" ? "FL" : "EN"}
           </button>
         </div>

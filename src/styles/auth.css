@@ -72,12 +72,11 @@
 
 .auth-steps li span {
   display: grid;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 2.25rem;
+  height: 2.25rem;
   place-items: center;
   border: 1px solid currentcolor;
   border-radius: 999px;
-  font-size: 0.72rem;
 }
 
 .auth-panel {
@@ -103,11 +102,30 @@
   cursor: pointer;
 }
 
+.auth-back,
 .auth-top button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--line);
+  border-radius: 999px;
   background: #f7f7f7;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.auth-top button {
+  padding: 0 1rem;
+}
+
+.auth-back:hover,
+.auth-top button:hover {
+  background: var(--ink);
+  color: #f7f7f7;
 }
 
 .auth-box {

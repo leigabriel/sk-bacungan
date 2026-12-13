@@ -15,7 +15,8 @@
     "lenis": "^1.3.27",
     "next": "16.4.5",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "reicon-react": "^1.2.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

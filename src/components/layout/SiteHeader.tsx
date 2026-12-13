@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Login } from "reicon-react";
 import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ContactButton } from "@/components/ui/ContactButton";
@@ -93,6 +94,7 @@ export function SiteHeader() {
 
   const loginLink = (
     <Link className="login-link" href="/login" onClick={() => setIsOpen(false)}>
+      <Login size={18} aria-hidden="true" />
       Login
     </Link>
   );
