@@ -84,58 +84,160 @@
   line-height: 1.5;
 }
 
-/* Signature */
-.home-signature {
-  display: flex;
-  min-height: 80svh;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-top: calc(var(--header-height) + 1rem);
-  padding-bottom: 2rem;
+/* Hidden until the intro plays. The delayed animation is a safety net. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .home-hero[data-hero-state="pending"] :is([data-hero-item], .hero-emblem),
+  .home-page:has([data-hero-state="pending"]) .site-header {
+    visibility: hidden;
+    opacity: 0;
+    animation: intro-fallback 0s 8s forwards;
+  }
 }
 
-.signature-intro {
+@keyframes intro-fallback {
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* About, transparency, and blogs */
+.home-about {
+  padding-block: clamp(5rem, 14vh, 9rem) 0;
+}
+
+.home-about header p {
   max-width: 40rem;
-  margin: 0;
-  font-size: clamp(1rem, 1.7vw, 1.6rem);
+  margin: 1.5rem 0 0;
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
   line-height: 1.45;
 }
 
-.signature-main {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(1rem, 3vw, 3rem);
-  font-family: var(--font-title);
-  font-size: clamp(3rem, 11vw, 11rem);
-  line-height: 0.85;
+.home-about-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.25rem;
 }
 
-.signature-mark {
-  width: 0.7em;
-  height: 0.7em;
+.home-about .section-title {
+  max-width: 21ch;
+  font-size: clamp(2.6rem, 7vw, 7rem);
 }
 
-.signature-meta {
+.home-about-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(2rem, 6vh, 4rem);
+  border-block: 1px solid var(--line);
+}
+
+.home-about-links a {
+  padding: 1.5rem 1.25rem 2rem 0;
+  transition: background-color 220ms ease;
+}
+
+.home-about-links a + a {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line);
+}
+
+.home-about-links a:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.home-about-links h3 {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: clamp(0.72rem, 1.1vw, 1.1rem);
+  margin: 0 0 0.75rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.home-about-links p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.home-section {
+  padding-block: clamp(5rem, 14vh, 9rem) 0;
+}
+
+.section-more {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.82rem;
   letter-spacing: 0.04em;
-  line-height: 1.2;
   text-transform: uppercase;
 }
 
-.signature-meta-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45em;
+.section-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
-.signature-meta-block-end {
-  text-align: right;
+.officials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  margin: clamp(1.25rem, 2vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.officials-grid h3 {
+  margin: 0.9rem 0 0.25rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.2rem, 1.8vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.officials-grid p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-family: var(--font-body);
+}
+
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq p {
+  max-width: 42rem;
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
 }
 
 /* Shared section heading */
@@ -264,7 +366,8 @@
 
 @media (max-width: 1024px) {
   .program-grid,
-  .council-grid {
+  .council-grid,
+  .officials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -277,6 +380,20 @@
   .program-grid,
   .council-grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-about-links {
+    grid-template-columns: 1fr;
+  }
+
+  .home-about-links a,
+  .home-about-links a + a {
+    padding: 1.25rem 0;
+    border-left: 0;
+  }
+
+  .home-about-links a + a {
+    border-top: 1px solid var(--line);
   }
 
   .program-visual {

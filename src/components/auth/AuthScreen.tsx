@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { T } from "@/components/T";
+import { LegalLink } from "@/components/ui/LegalLink";
 import {
   setLanguage,
   useDocumentLanguage,
@@ -135,14 +136,16 @@ export function AuthScreen() {
                   type="password"
                   autoComplete="new-password"
                 />
-                <label className="auth-consent">
-                  <input type="checkbox" required />
+                <div className="auth-consent">
+                  <input id="consent" type="checkbox" required />
                   <span>
-                    <T tl="Sumasang-ayon ako sa" en="I agree to the" />{" "}
-                    <Link href="/terms">Terms</Link> &{" "}
-                    <Link href="/privacy">Privacy Policy</Link>.
+                    <label htmlFor="consent">
+                      <T tl="Sumasang-ayon ako sa" en="I agree to the" />
+                    </label>{" "}
+                    <LegalLink document="terms">Terms</LegalLink> &{" "}
+                    <LegalLink document="privacy">Privacy Policy</LegalLink>.
                   </span>
-                </label>
+                </div>
               </>
             )}
             <button type="submit" className="auth-submit">
@@ -162,8 +165,8 @@ export function AuthScreen() {
               tl="Hindi pa aktibo ang pag-sign in."
               en="Sign-in is not active yet."
             />{" "}
-            <Link href="/terms">Terms</Link> ·{" "}
-            <Link href="/privacy">Privacy Policy</Link>
+            <LegalLink document="terms">Terms</LegalLink> ·{" "}
+            <LegalLink document="privacy">Privacy Policy</LegalLink>
           </p>
         </div>
       </section>

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type RecordTableProps = {
   caption: string;
   columns: string[];
-  rows: { key: string; cells: ReactNode[] }[];
+  rows: { key: string; cells: ReactNode[]; onSelect: () => void }[];
 };
 
 /** Dense ruled list used by the Officials and Transparency pages. */
@@ -22,10 +22,21 @@ export function RecordTable({ caption, columns, rows }: RecordTableProps) {
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.key}>
+          // The button in the first cell gives keyboard users the same action.
+          <tr key={row.key} onClick={row.onSelect}>
             {row.cells.map((cell, index) => (
               <td key={columns[index]} data-label={columns[index]}>
-                {cell}
+                {index === 0 ? (
+                  <button
+                    type="button"
+                    className="cell-trigger"
+                    aria-haspopup="dialog"
+                  >
+                    {cell}
+                  </button>
+                ) : (
+                  cell
+                )}
               </td>
             ))}
           </tr>

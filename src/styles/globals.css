@@ -6,6 +6,7 @@
 @import "./footer.css";
 @import "./lists.css";
 @import "./auth.css";
+@import "./modal.css";
 
 :root {
   --font-title: "Moraic", Impact, sans-serif;

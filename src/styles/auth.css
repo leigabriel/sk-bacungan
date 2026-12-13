@@ -200,8 +200,8 @@
   accent-color: var(--ink);
 }
 
-.auth-consent a,
-.auth-fine a {
+.auth-consent .text-button,
+.auth-fine .text-button {
   text-decoration: underline;
 }
 

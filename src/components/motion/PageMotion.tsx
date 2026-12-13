@@ -14,12 +14,15 @@ export function PageMotion() {
 
     const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-    intro.from(".site-header", {
-      y: -12,
-      autoAlpha: 0,
-      duration: 0.7,
-      clearProps: "transform,opacity,visibility",
-    });
+    // The home hero runs its own intro, header included.
+    if (!document.querySelector('[data-hero-state="pending"]')) {
+      intro.from(".site-header", {
+        y: -12,
+        autoAlpha: 0,
+        duration: 0.7,
+        clearProps: "transform,opacity,visibility",
+      });
+    }
 
     const introItems = gsap.utils.toArray<HTMLElement>("[data-intro]");
     if (introItems.length > 0) {

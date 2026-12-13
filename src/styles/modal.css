@@ -1,0 +1,218 @@
+.modal {
+  width: min(100% - 2rem, 36rem);
+  max-width: none;
+  max-height: min(85svh, 44rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  animation: modal-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.modal-box {
+  padding: 0 clamp(1.1rem, 4vw, 1.75rem) 1.75rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-block: 1.1rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.modal-head button {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.modal p {
+  margin: 0 0 1rem;
+}
+
+.modal h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.modal-image {
+  aspect-ratio: 16 / 7;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+}
+
+.modal-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.modal-facts dt {
+  color: #8a8a85;
+}
+
+.modal-facts dd {
+  margin: 0;
+}
+
+.modal-note {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.modal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.modal-form :is(input, textarea) {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: #f4f4f4;
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.modal-form :is(input, textarea):focus {
+  border-color: var(--ink);
+  outline: none;
+  background: #ffffff;
+}
+
+.modal-submit {
+  min-height: 3rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f7f7f7;
+  cursor: pointer;
+}
+
+.modal-form .modal-note {
+  margin: 0;
+  text-align: center;
+}
+
+.modal :is(button):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.text-button {
+  padding: 0;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Rows and cards that open a modal: the title button covers the whole item */
+.clickable {
+  position: relative;
+  cursor: pointer;
+}
+
+.row-trigger {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.row-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row-trigger:focus-visible {
+  outline: none;
+}
+
+.row-trigger:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.event-row.clickable:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.officials-grid .clickable:hover .row-trigger {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.records tbody tr {
+  cursor: pointer;
+}
+
+.cell-trigger {
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.records tr:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}

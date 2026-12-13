@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ContactButton } from "@/components/ui/ContactButton";
 import { navigation } from "@/data/navigation";
 import {
   setLanguage,
@@ -49,19 +50,32 @@ export function SiteHeader() {
 
   const renderLinks = (numbered: boolean) =>
     navigation.map((item, index) => {
-      const active = pathname === item.href;
-
-      return (
-        <Link
-          key={item.href}
-          href={item.href}
-          className={active ? "is-active" : undefined}
-          aria-current={active ? "page" : undefined}
-          onClick={() => setIsOpen(false)}
-        >
+      const isActive = item.href === pathname;
+      const content = (
+        <>
           {numbered && <small>{String(index + 1).padStart(2, "0")}</small>}
           {item.label}
           {numbered && <span aria-hidden="true">↗</span>}
+        </>
+      );
+
+      if (!item.href) {
+        return (
+          <ContactButton key={item.label} onOpen={() => setIsOpen(false)}>
+            {content}
+          </ContactButton>
+        );
+      }
+
+      return (
+        <Link
+          key={item.label}
+          href={item.href}
+          onClick={() => setIsOpen(false)}
+          className={isActive ? "is-active" : undefined}
+          aria-current={isActive ? "page" : undefined}
+        >
+          {content}
         </Link>
       );
     });

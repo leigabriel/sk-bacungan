@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ContactButton } from "@/components/ui/ContactButton";
+import { LegalLink } from "@/components/ui/LegalLink";
 import { navigation } from "@/data/navigation";
 
 const footerNavigation = [
@@ -15,8 +17,14 @@ export function SiteFooter() {
             <p className="site-footer-column-title">{group.title}</p>
             <ul>
               {group.links.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
+                <li key={item.label}>
+                  {item.href ? (
+                    <Link href={item.href}>{item.label}</Link>
+                  ) : (
+                    <ContactButton className="text-button">
+                      {item.label}
+                    </ContactButton>
+                  )}
                 </li>
               ))}
             </ul>
@@ -42,8 +50,10 @@ export function SiteFooter() {
 
       <div className="site-footer-meta">
         <p>Copyright © 2026 SK Barangay Bacungan</p>
+        <p>Website by Lei Gabriel</p>
         <p>
-          <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link>
+          <LegalLink document="terms">Terms</LegalLink> ·{" "}
+          <LegalLink document="privacy">Privacy</LegalLink>
         </p>
       </div>
     </footer>
