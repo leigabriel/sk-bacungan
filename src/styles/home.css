@@ -113,12 +113,6 @@
   line-height: 1.45;
 }
 
-.home-about-mark {
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 1.25rem;
-}
-
 .home-about .section-title {
   max-width: 21ch;
   font-size: clamp(2.6rem, 7vw, 7rem);

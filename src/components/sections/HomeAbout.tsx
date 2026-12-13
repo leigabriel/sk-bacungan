@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { T } from "@/components/T";
-import { PixelMark } from "@/components/visual/PixelMark";
 
 const links = [
   {
@@ -33,7 +32,6 @@ export function HomeAbout() {
   return (
     <section className="home-about" aria-labelledby="home-about-title">
       <header data-reveal>
-        <PixelMark className="home-about-mark" />
         <h2 className="section-title" id="home-about-title">
           Sangguniang Kabataan Barangay Bacungan
         </h2>
