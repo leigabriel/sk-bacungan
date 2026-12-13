@@ -7,7 +7,7 @@ const programs = [
       tl: "Suporta sa pag-aaral, pagsasanay sa kasanayan, at mga gawaing tumutulong sa kabataan na manatili sa paaralan at umunlad.",
       en: "Learning support, skills training, and activities that help young people stay in school and grow.",
     },
-    accent: "linear-gradient(145deg, #ffd2a0, #ff9ad0 55%, #c9b0ff)",
+    accent: "linear-gradient(145deg, #ffe27a, #ff9a9a 55%, #9dbdff)",
   },
   {
     title: "Health and Sports",
@@ -15,7 +15,7 @@ const programs = [
       tl: "Isports at kamalayang pangkalusugan na nagbubuklod sa kabataan at nagpapanatili sa kanilang aktibo.",
       en: "Sports, wellness, and health awareness that bring the youth together and keep them active.",
     },
-    accent: "linear-gradient(145deg, #ffe0b8, #ffc2e4 46%, #cdb6ff)",
+    accent: "linear-gradient(145deg, #ffeeb0, #ffc0c0 46%, #adc8ff)",
   },
   {
     title: "Environment",
@@ -23,7 +23,7 @@ const programs = [
       tl: "Paglilinis, pagtatanim ng puno, at kahandaan sa sakuna para sa mas ligtas at luntiang barangay.",
       en: "Clean-up drives, tree planting, and disaster readiness for a safer, greener barangay.",
     },
-    accent: "linear-gradient(155deg, #d9c9ff, #ffc6e6 50%, #ffd9ad)",
+    accent: "linear-gradient(155deg, #b4ccff, #ffc4c4 50%, #ffe894)",
   },
   {
     title: "Active Citizenship",
@@ -31,7 +31,7 @@ const programs = [
       tl: "Mga pagpupulong ng kabataan, pagboboluntaryo, at pamumuno na nagbibigay sa kabataan ng bahagi sa mga lokal na desisyon.",
       en: "Youth assemblies, volunteering, and leadership that give the youth a part in local decisions.",
     },
-    accent: "linear-gradient(145deg, #ffbd7a, #ffcf9c 40%, #ff9ad0)",
+    accent: "linear-gradient(145deg, #ffd84d, #ffe58a 40%, #ff8f8f)",
   },
 ];
 

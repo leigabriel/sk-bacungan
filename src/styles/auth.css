@@ -14,11 +14,11 @@
   gap: 2rem;
   padding: clamp(1.5rem, 3vw, 2.75rem);
   border-radius: 1.5rem;
-  background-color: #ffd3b0;
+  background-color: #ffe7a3;
   background-image:
-    radial-gradient(60% 50% at 20% 20%, #ffb877, transparent 75%),
-    radial-gradient(65% 55% at 85% 35%, #ff8ccf, transparent 75%),
-    radial-gradient(70% 55% at 45% 85%, #b99bff, transparent 75%);
+    radial-gradient(60% 50% at 20% 20%, #ffd23f, transparent 75%),
+    radial-gradient(65% 55% at 85% 35%, #ff8080, transparent 75%),
+    radial-gradient(70% 55% at 45% 85%, #7fa8ff, transparent 75%);
 }
 
 .auth-aside p {
