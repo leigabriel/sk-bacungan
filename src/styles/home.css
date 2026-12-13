@@ -84,23 +84,6 @@
   line-height: 1.5;
 }
 
-/* Hidden until the intro plays. The delayed animation is a safety net. */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .home-hero[data-hero-state="pending"] :is([data-hero-item], .hero-emblem),
-  .home-page:has([data-hero-state="pending"]) .site-header {
-    visibility: hidden;
-    opacity: 0;
-    animation: intro-fallback 0s 8s forwards;
-  }
-}
-
-@keyframes intro-fallback {
-  to {
-    visibility: visible;
-    opacity: 1;
-  }
-}
-
 /* About, transparency, and blogs */
 .home-about {
   padding-block: clamp(5rem, 14vh, 9rem) 0;

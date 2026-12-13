@@ -10,7 +10,12 @@
   margin-bottom: calc(var(--page-pad) * -1);
   padding: calc(var(--header-height) + clamp(1.25rem, 3vh, 2.5rem))
     var(--page-pad) clamp(1.1rem, 2.2vh, 1.75rem);
-  background: #0b0b0b;
+  /* Blue and red glow rising from the bottom edge. */
+  background:
+    radial-gradient(65% 55% at 0% 100%, #2b3cc4, transparent 70%),
+    radial-gradient(65% 55% at 100% 100%, #d0343d, transparent 70%),
+    radial-gradient(45% 40% at 50% 108%, #7d479f, transparent 70%),
+    #0b0b0b;
   color: #f7f7f7;
   container-type: inline-size;
   overflow: clip;
@@ -46,7 +51,7 @@
   list-style: none;
 }
 
-.site-footer-column a {
+.site-footer-column :is(a, .text-button) {
   display: inline-block;
   color: #f7f7f7;
   font-family: var(--font-body);
@@ -55,12 +60,12 @@
   transition: opacity 160ms ease;
 }
 
-.site-footer-column a:hover,
-.site-footer-column a:focus-visible {
+.site-footer-column :is(a, .text-button):hover,
+.site-footer-column :is(a, .text-button):focus-visible {
   opacity: 0.55;
 }
 
-.site-footer-column a:focus-visible {
+.site-footer-column :is(a, .text-button):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -91,7 +96,7 @@
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  color: #a3a39d;
+  color: rgba(255, 255, 255, 0.85);
   font-family: var(--font-body);
   font-size: clamp(0.68rem, 0.8vw, 0.8rem);
   letter-spacing: 0.03em;
