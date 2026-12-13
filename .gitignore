@@ -56,3 +56,4 @@ AGENTS.md
 next-env.d.ts
 
 *references
+!.env.example

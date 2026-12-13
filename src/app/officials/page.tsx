@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { HeroWord } from "@/components/pages/HeroWord";
 import { PageShell } from "@/components/pages/PageShell";
-import { PlaceholderNote } from "@/components/pages/PlaceholderNote";
-import { OfficialsTable } from "@/components/lists/OfficialsTable";
+import { OfficialsList } from "@/components/public/OfficialsList";
 
 export const metadata: Metadata = {
   title: "Officials — SK Barangay Bacungan",
@@ -18,8 +17,7 @@ export default function OfficialsPage() {
         <div className="about-rule" />
       </section>
 
-      <OfficialsTable />
-      <PlaceholderNote />
+      <OfficialsList />
     </PageShell>
   );
 }

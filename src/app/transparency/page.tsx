@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { HeroWord } from "@/components/pages/HeroWord";
 import { PageShell } from "@/components/pages/PageShell";
-import { PlaceholderNote } from "@/components/pages/PlaceholderNote";
-import { DocumentsTable } from "@/components/lists/DocumentsTable";
+import { Transparency } from "@/components/public/Transparency";
 
 export const metadata: Metadata = {
   title: "Transparency — SK Barangay Bacungan",
@@ -18,8 +17,7 @@ export default function TransparencyPage() {
         <div className="about-rule" />
       </section>
 
-      <DocumentsTable />
-      <PlaceholderNote />
+      <Transparency />
     </PageShell>
   );
 }

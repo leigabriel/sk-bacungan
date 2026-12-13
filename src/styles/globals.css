@@ -7,6 +7,8 @@
 @import "./lists.css";
 @import "./auth.css";
 @import "./modal.css";
+@import "./data.css";
+@import "./admin.css";
 
 :root {
   --font-title: "Moraic", Impact, sans-serif;

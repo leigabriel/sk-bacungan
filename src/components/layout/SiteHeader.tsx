@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Login } from "reicon-react";
+import { Grid, Login } from "reicon-react";
 import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ContactButton } from "@/components/ui/ContactButton";
@@ -12,11 +12,13 @@ import {
   useDocumentLanguage,
   useLanguage,
 } from "@/lib/language";
+import { useSession } from "@/lib/session";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const language = useLanguage();
   const isEnglish = language === "en";
+  const { profile } = useSession();
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -92,7 +94,17 @@ export function SiteHeader() {
     </button>
   );
 
-  const loginLink = (
+  // Signed-in people get their dashboard where Login was.
+  const loginLink = profile ? (
+    <Link
+      className="login-link"
+      href={profile.role === "admin" ? "/admin" : "/dashboard"}
+      onClick={() => setIsOpen(false)}
+    >
+      <Grid size={18} aria-hidden="true" />
+      Dashboard
+    </Link>
+  ) : (
     <Link className="login-link" href="/login" onClick={() => setIsOpen(false)}>
       <Login size={18} aria-hidden="true" />
       Login

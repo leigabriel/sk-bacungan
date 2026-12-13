@@ -38,18 +38,18 @@ const questions = [
       en: "Where can I see the budget and reports?",
     },
     answer: {
-      tl: "Sa pahinang Transparency. Wala pang nailalathalang dokumento sa ngayon.",
-      en: "On the Transparency page. No documents have been posted there yet.",
+      tl: "Sa pahinang Transparency, kapag nailathala na ng SK ang mga tala.",
+      en: "On the Transparency page, once the SK publishes the records.",
     },
   },
   {
     question: {
-      tl: "Gumagana na ba ang login?",
-      en: "Does the login work yet?",
+      tl: "Bakit gagawa ng account?",
+      en: "Why create an account?",
     },
     answer: {
-      tl: "Hindi pa. Wala pang account na nagagawa o impormasyong naiipon.",
-      en: "Not yet. No accounts are created and no information is collected.",
+      tl: "Upang masundan ang iyong mga mensahe sa SK at mapamahalaan ang iyong profile. Hindi kailangan ng account para magbasa.",
+      en: "To follow your messages to the SK and manage your profile. You do not need one to read the site.",
     },
   },
 ];

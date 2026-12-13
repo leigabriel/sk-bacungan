@@ -2,7 +2,11 @@
 
 import { useState, type ReactNode } from "react";
 import { T } from "@/components/T";
+import { MessageForm } from "@/components/ui/MessageForm";
 import { Modal } from "@/components/ui/Modal";
+import type { Settings } from "@/lib/database";
+import { safeUrl } from "@/lib/format";
+import { unwrap, useQuery } from "@/lib/query";
 
 type ContactButtonProps = {
   children: ReactNode;
@@ -10,14 +14,55 @@ type ContactButtonProps = {
   onOpen?: () => void;
 };
 
-// Fields have no `name` on purpose: nothing is submitted until messaging exists.
+function ContactDetails() {
+  const { data } = useQuery<Settings | null>(async (client) =>
+    unwrap(await client.from("site_settings").select("*").maybeSingle()),
+  );
+  const facebook = safeUrl(data?.facebook_url);
+  const none = <T tl="Ilalagay pa." en="To be added." />;
+
+  return (
+    <>
+      <dl className="modal-facts">
+        <dt>Location</dt>
+        <dd>
+          {data?.office_address ?? "Barangay Bacungan, Naujan, Oriental Mindoro"}
+        </dd>
+        <dt>Email</dt>
+        <dd>{data?.contact_email || none}</dd>
+        <dt>Phone</dt>
+        <dd>{data?.contact_phone || none}</dd>
+        <dt>Facebook</dt>
+        <dd>
+          {facebook ? (
+            <a href={facebook} target="_blank" rel="noreferrer">
+              {facebook.replace(/^https?:\/\/(www\.)?/, "")}
+            </a>
+          ) : (
+            none
+          )}
+        </dd>
+      </dl>
+      {data?.accept_messages === false ? (
+        <p className="modal-note">
+          <T
+            tl="Sarado muna ang pagpapadala ng mensahe."
+            en="Messages are closed for now."
+          />
+        </p>
+      ) : (
+        <MessageForm />
+      )}
+    </>
+  );
+}
+
 export function ContactButton({
   children,
   className,
   onOpen,
 }: ContactButtonProps) {
   const [open, setOpen] = useState(false);
-  const [tried, setTried] = useState(false);
 
   return (
     <>
@@ -27,7 +72,6 @@ export function ContactButton({
         aria-haspopup="dialog"
         onClick={() => {
           setOpen(true);
-          setTried(false);
           onOpen?.();
         }}
       >
@@ -35,59 +79,7 @@ export function ContactButton({
       </button>
       {open && (
         <Modal title="Contact" onClose={() => setOpen(false)}>
-          <dl className="modal-facts">
-            <dt>Location</dt>
-            <dd>Barangay Bacungan, Naujan, Oriental Mindoro</dd>
-            <dt>Email and Phone</dt>
-            <dd>
-              <T tl="Ilalagay pa." en="To be added." />
-            </dd>
-            <dt>Social Media</dt>
-            <dd>
-              <T tl="Ilalagay pa." en="To be added." />
-            </dd>
-          </dl>
-          <form
-            className="modal-form"
-            method="post"
-            onSubmit={(event) => {
-              event.preventDefault();
-              setTried(true);
-            }}
-          >
-            <label>
-              <span>
-                <T tl="Pangalan" en="Name" />
-              </span>
-              <input required autoComplete="name" />
-            </label>
-            <label>
-              <span>Email</span>
-              <input required type="email" autoComplete="email" />
-            </label>
-            <label>
-              <span>
-                <T tl="Mensahe" en="Message" />
-              </span>
-              <textarea required rows={4} />
-            </label>
-            <button type="submit" className="modal-submit">
-              <T tl="Ipadala" en="Send message" />
-            </button>
-            <p className="modal-note" role="status">
-              {tried ? (
-                <T
-                  tl="Hindi naipadala ang iyong mensahe. Hindi pa aktibo ang form na ito."
-                  en="Your message was not sent. This form is not active yet."
-                />
-              ) : (
-                <T
-                  tl="Hindi pa aktibo ang pagpapadala ng mensahe."
-                  en="Sending messages is not active yet."
-                />
-              )}
-            </p>
-          </form>
+          <ContactDetails />
         </Modal>
       )}
     </>

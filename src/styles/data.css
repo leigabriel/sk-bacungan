@@ -1,0 +1,341 @@
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.state.is-error,
+.is-error {
+  color: #b3202a;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 999px;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.markup > * + * {
+  margin-top: 1rem;
+}
+
+.markup p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.markup ul {
+  margin-bottom: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+.figure {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.figure dt {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.figure dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.chart {
+  min-width: 0;
+  margin: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.chart figcaption {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+}
+
+.chart-legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+}
+
+.chart-max {
+  margin: 0.5rem 0 0;
+  color: #8a8a85;
+  font-size: 0.68rem;
+}
+
+.chart-plot {
+  position: relative;
+  display: flex;
+  height: 10rem;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px solid var(--ink);
+}
+
+.chart-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-slot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.chart-slot:hover,
+.chart-slot:focus-visible {
+  background: rgba(35, 35, 35, 0.06);
+  outline: none;
+}
+
+.chart-bar {
+  width: min(40%, 1.1rem);
+  border-radius: 4px 4px 0 0;
+}
+
+.chart-dot {
+  position: absolute;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  margin-bottom: -4px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.chart-tip {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: #f7f7f7;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.chart-slot:first-child .chart-tip {
+  left: 0;
+  transform: none;
+}
+
+.chart-slot:nth-last-child(-n + 2) .chart-tip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.chart-slot:hover .chart-tip,
+.chart-slot:focus-visible .chart-tip {
+  display: flex;
+}
+
+.chart-axis {
+  display: flex;
+  margin-top: 0.3rem;
+  color: #8a8a85;
+  font-size: 0.66rem;
+  text-align: center;
+}
+
+.chart-axis span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chart-data {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  font-size: 0.75rem;
+}
+
+.chart-data summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.chart-data table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.chart-data :is(th, td) {
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+
+.bar-list p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.bar-list small {
+  color: var(--ink-soft);
+}
+
+.bar-list i {
+  display: block;
+  height: 0.5rem;
+  border-radius: 0 4px 4px 0;
+  background: #2b3cc4;
+}
+
+.donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.donut svg {
+  width: 9rem;
+  height: 9rem;
+  transform: rotate(-90deg);
+}
+
+.donut circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.donut-track {
+  stroke: #e9e9e6;
+}
+
+.donut-value {
+  stroke: #2b3cc4;
+}
+
+.donut p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.donut strong {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.select-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+}
+
+.select-row :is(select, input) {
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  font: inherit;
+}
+
+/* Resident dashboard */
+.dashboard-head h1 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-title);
+  font-size: clamp(2.6rem, 10vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 clamp(1rem, 4vw, 3rem);
+}
+
+.dashboard-grid > * {
+  min-width: 0;
+}
