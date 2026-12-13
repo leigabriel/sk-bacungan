@@ -16,12 +16,13 @@
   --line: rgba(35, 35, 35, 0.16);
   --page-pad: clamp(1.25rem, 2.1vw, 2.5rem);
   --header-height: 4.75rem;
+  /* Mirrored stops keep blue and red at equal weight. */
   --brand-gradient:
     radial-gradient(60% 75% at 0% 0%, #17207f, transparent 70%),
-    radial-gradient(65% 85% at 100% 6%, #e5383b, transparent 70%),
-    radial-gradient(55% 70% at 30% 60%, #3a55e8, transparent 72%),
-    radial-gradient(55% 65% at 84% 70%, #ee5a5f, transparent 72%),
-    linear-gradient(100deg, #2433b8 10%, #574bbd 50%, #d9434b 92%);
+    radial-gradient(60% 75% at 100% 0%, #a3141f, transparent 70%),
+    radial-gradient(55% 70% at 22% 65%, #3a55e8, transparent 72%),
+    radial-gradient(55% 70% at 78% 65%, #e8474d, transparent 72%),
+    linear-gradient(90deg, #2b3cc4 8%, #7d479f 50%, #d0343d 92%);
   color-scheme: light;
   background: #ffffff;
   color: var(--ink);
