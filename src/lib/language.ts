@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 export type Language = "tl" | "en";
 
@@ -39,4 +39,11 @@ export function setLanguage(language: Language) {
 
 export function useLanguage(): Language {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+/** Keeps <html lang> in step with the language of the page content. */
+export function useDocumentLanguage(language: Language) {
+  useEffect(() => {
+    document.documentElement.lang = language === "tl" ? "fil" : "en";
+  }, [language]);
 }

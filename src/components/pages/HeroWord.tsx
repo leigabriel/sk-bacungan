@@ -1,11 +1,5 @@
-"use client";
-
-import { useLanguage } from "@/lib/language";
-
 /** Page wordmark, scaled down for long words so it never overflows. */
-export function HeroWord({ id, tl, en }: { id: string; tl: string; en: string }) {
-  const text = useLanguage() === "en" ? en : tl;
-
+export function HeroWord({ id, text }: { id: string; text: string }) {
   return (
     <h1
       className="about-hero-word"

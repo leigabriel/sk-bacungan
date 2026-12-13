@@ -1,42 +1,45 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/pages/PlaceholderPage";
+import { HeroWord } from "@/components/pages/HeroWord";
+import { PageShell } from "@/components/pages/PageShell";
+import { PlaceholderNote } from "@/components/pages/PlaceholderNote";
+import { RecordTable } from "@/components/pages/RecordTable";
+import { T } from "@/components/T";
 
 export const metadata: Metadata = {
   title: "Officials — SK Barangay Bacungan",
-  description: "The officials of the Sangguniang Kabataan of Barangay Bacungan.",
+  description: "Officials of the Sangguniang Kabataan of Barangay Bacungan.",
 };
+
+const positions = [
+  "SK Chairperson",
+  ...Array.from({ length: 7 }, (_, index) => `SK Kagawad ${index + 1}`),
+  "SK Secretary",
+  "SK Treasurer",
+];
 
 export default function OfficialsPage() {
   return (
-    <PlaceholderPage
-      title={{ tl: "Mga Opisyal", en: "Officials" }}
-      intro={{
-        tl: "Ang mga opisyal ng Sangguniang Kabataan ng Barangay Bacungan.",
-        en: "The officials of the Sangguniang Kabataan of Barangay Bacungan.",
-      }}
-      sections={[
-        {
-          label: { tl: "Tagapangulo", en: "Chairperson" },
-          body: {
-            tl: "Ilalagay pa ang pangalan.",
-            en: "Name to be added.",
-          },
-        },
-        {
-          label: { tl: "SK Kagawad", en: "SK Kagawad" },
-          body: {
-            tl: "Ilalagay pa ang mga pangalan.",
-            en: "Names to be added.",
-          },
-        },
-        {
-          label: { tl: "Kalihim at Ingat-Yaman", en: "Secretary and Treasurer" },
-          body: {
-            tl: "Ilalagay pa ang mga pangalan.",
-            en: "Names to be added.",
-          },
-        },
-      ]}
-    />
+    <PageShell>
+      <section className="about-hero" data-intro>
+        <p className="about-kicker">Sangguniang Kabataan</p>
+        <HeroWord id="page-title" text="Officials" />
+        <div className="about-rule" />
+      </section>
+
+      <RecordTable
+        caption="SK officials"
+        columns={["Name", "Position", "Committee", "Term"]}
+        rows={positions.map((position) => ({
+          key: position,
+          cells: [
+            <T key="name" tl="Pangalan ng opisyal" en="Name of official" />,
+            position,
+            <T key="committee" tl="Itatalaga pa" en="To be assigned" />,
+            "—",
+          ],
+        }))}
+      />
+      <PlaceholderNote />
+    </PageShell>
   );
 }

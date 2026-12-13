@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const columns = [
   {
-    label: { tl: "Sino kami — 01 / 03", en: "Who we are — 01 / 03" },
+    label: "Who we are — 01 / 03",
     paragraphs: [
       {
         tl: "Kami ay mga batang lider na pinili ng kabataan ng Barangay Bacungan upang kumatawan sa kanila sa lokal na pamahalaan.",
@@ -27,7 +27,7 @@ const columns = [
     ],
   },
   {
-    label: { tl: "Paano kami kumikilos — 02 / 03", en: "How we work — 02 / 03" },
+    label: "How we work — 02 / 03",
     paragraphs: [
       {
         tl: "Kumokonsulta kami sa Katipunan ng Kabataan, nagpaplano ng mga programa, naglalaan ng badyet, at ipinatutupad ang mga ito kasama ang komunidad.",
@@ -40,7 +40,7 @@ const columns = [
     ],
   },
   {
-    label: { tl: "Bakit mahalaga — 03 / 03", en: "Why it matters — 03 / 03" },
+    label: "Why it matters — 03 / 03",
     paragraphs: [
       {
         tl: "May sariling pangangailangan at ideya ang kabataan. Tinitiyak ng SK na kabilang sila sa mga desisyong humuhubog sa barangay.",
@@ -71,28 +71,28 @@ const capabilities = [
 
 const values = [
   {
-    name: { tl: "Serbisyo.", en: "Service." },
+    name: "Service.",
     body: {
       tl: "Inuuna namin ang pangangailangan ng kabataan at ng komunidad.",
       en: "We put the needs of the youth and the community first.",
     },
   },
   {
-    name: { tl: "Katapatan.", en: "Transparency." },
+    name: "Transparency.",
     body: {
       tl: "Pag-aari ng komunidad ang pondo ng kabataan, kaya dapat bukas sa lahat ang mga plano at gastusin.",
       en: "Youth funds belong to the community, so plans and spending should be open for everyone to see.",
     },
   },
   {
-    name: { tl: "Pagsasama.", en: "Inclusion." },
+    name: "Inclusion.",
     body: {
       tl: "May lugar ang bawat kabataan, nag-aaral man, nagtatrabaho, o naghahanap ng susunod na hakbang.",
       en: "Every young person has a place, whether studying, working, or looking for a next step.",
     },
   },
   {
-    name: { tl: "Pagkakaisa.", en: "Unity." },
+    name: "Unity.",
     body: {
       tl: "Mas marami ang nagagawa ng bayanihan kaysa sa iisang tao.",
       en: "Bayanihan gets more done than any one person can alone.",
@@ -110,7 +110,7 @@ export default function AboutPage() {
       {/* Hero — massive page wordmark, no imagery */}
       <section className="about-hero" aria-labelledby="about-title">
         <p className="about-kicker">Sangguniang Kabataan</p>
-        <HeroWord id="about-title" tl="Tungkol" en="About" />
+        <HeroWord id="about-title" text="About" />
         <div className="about-rule" />
         <p className="about-hero-sub">
           <T
@@ -123,9 +123,9 @@ export default function AboutPage() {
       {/* Intro — three columns, small text */}
       <section className="about-intro" aria-label="About SK Bacungan">
         {columns.map((column) => (
-          <div className="about-col" key={column.label.en}>
+          <div className="about-col" key={column.label}>
             <p className="about-col-label">
-              <T {...column.label} />
+              {column.label}
             </p>
             {column.paragraphs.map((paragraph) => (
               <p key={paragraph.en}>
@@ -139,7 +139,7 @@ export default function AboutPage() {
       {/* Focus areas — large list */}
       <section className="about-services" aria-labelledby="about-services-title">
         <h2 className="about-section-label" id="about-services-title">
-          <T tl="Ang mahalaga sa amin" en="What we care about" />
+          What we care about
         </h2>
         <p className="about-capabilities">
           {capabilities.map((capability, index) => (
@@ -160,14 +160,14 @@ export default function AboutPage() {
       {/* Values — four small columns */}
       <section className="about-values" aria-labelledby="about-values-title">
         <h2 className="about-section-label" id="about-values-title">
-          <T tl="Ang aming gabay" en="What guides us" />
+          What guides us
         </h2>
         <div className="about-values-grid">
           {values.map((value) => (
-            <div className="about-value" key={value.name.en}>
+            <div className="about-value" key={value.name}>
               <h3>
                 <span>
-                  <T {...value.name} />
+                  {value.name}
                 </span>
               </h3>
               <p>

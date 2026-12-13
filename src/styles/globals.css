@@ -4,6 +4,8 @@
 @import "./home.css";
 @import "./about.css";
 @import "./footer.css";
+@import "./lists.css";
+@import "./auth.css";
 
 :root {
   --font-title: "Moraic", Impact, sans-serif;

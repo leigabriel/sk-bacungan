@@ -2,7 +2,7 @@ import { T } from "@/components/T";
 
 const programs = [
   {
-    title: { tl: "Edukasyon", en: "Education" },
+    title: "Education",
     description: {
       tl: "Suporta sa pag-aaral, pagsasanay sa kasanayan, at mga gawaing tumutulong sa kabataan na manatili sa paaralan at umunlad.",
       en: "Learning support, skills training, and activities that help young people stay in school and grow.",
@@ -10,7 +10,7 @@ const programs = [
     accent: "linear-gradient(145deg, #ffd2a0, #ff9ad0 55%, #c9b0ff)",
   },
   {
-    title: { tl: "Kalusugan at Isports", en: "Health and Sports" },
+    title: "Health and Sports",
     description: {
       tl: "Isports at kamalayang pangkalusugan na nagbubuklod sa kabataan at nagpapanatili sa kanilang aktibo.",
       en: "Sports, wellness, and health awareness that bring the youth together and keep them active.",
@@ -18,7 +18,7 @@ const programs = [
     accent: "linear-gradient(145deg, #ffe0b8, #ffc2e4 46%, #cdb6ff)",
   },
   {
-    title: { tl: "Kalikasan", en: "Environment" },
+    title: "Environment",
     description: {
       tl: "Paglilinis, pagtatanim ng puno, at kahandaan sa sakuna para sa mas ligtas at luntiang barangay.",
       en: "Clean-up drives, tree planting, and disaster readiness for a safer, greener barangay.",
@@ -26,7 +26,7 @@ const programs = [
     accent: "linear-gradient(155deg, #d9c9ff, #ffc6e6 50%, #ffd9ad)",
   },
   {
-    title: { tl: "Aktibong Mamamayan", en: "Active Citizenship" },
+    title: "Active Citizenship",
     description: {
       tl: "Mga pagpupulong ng kabataan, pagboboluntaryo, at pamumuno na nagbibigay sa kabataan ng bahagi sa mga lokal na desisyon.",
       en: "Youth assemblies, volunteering, and leadership that give the youth a part in local decisions.",
@@ -45,10 +45,10 @@ export function HomePrograms() {
       <header className="section-head" data-reveal>
         <div>
           <p className="section-kicker">
-            <T tl="Pinagtutuunan" en="Areas of focus" />
+            Areas of focus
           </p>
           <h2 className="section-title" id="programs-title">
-            <T tl="Programa" en="Programs" />
+            Programs
           </h2>
         </div>
         <p className="section-lede">
@@ -61,7 +61,7 @@ export function HomePrograms() {
 
       <div className="program-grid" data-reveal-group>
         {programs.map((program, index) => (
-          <article key={program.title.en}>
+          <article key={program.title}>
             <div
               className="program-visual"
               style={{ background: program.accent }}
@@ -70,7 +70,7 @@ export function HomePrograms() {
               <span>{String(index + 1).padStart(2, "0")}</span>
             </div>
             <h3 className="program-title">
-              <T {...program.title} />
+              {program.title}
             </h3>
             <p className="program-description">
               <T {...program.description} />

@@ -4,19 +4,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { T } from "@/components/T";
 import { navigation } from "@/data/navigation";
-import { setLanguage, useLanguage } from "@/lib/language";
+import {
+  setLanguage,
+  useDocumentLanguage,
+  useLanguage,
+} from "@/lib/language";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const isEnglish = useLanguage() === "en";
+  const language = useLanguage();
+  const isEnglish = language === "en";
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
+  useDocumentLanguage(language);
+
   useEffect(() => {
-    document.documentElement.lang = isEnglish ? "en" : "fil";
     // Text length differs per language, so scroll positions need a re-measure.
     ScrollTrigger.refresh();
   }, [isEnglish]);
@@ -55,11 +60,28 @@ export function SiteHeader() {
           onClick={() => setIsOpen(false)}
         >
           {numbered && <small>{String(index + 1).padStart(2, "0")}</small>}
-          <T tl={item.tl} en={item.en} />
+          {item.label}
           {numbered && <span aria-hidden="true">↗</span>}
         </Link>
       );
     });
+
+  const languageButton = (
+    <button
+      type="button"
+      className="language-toggle"
+      onClick={() => setLanguage(isEnglish ? "tl" : "en")}
+      aria-label={isEnglish ? "Lumipat sa Filipino" : "Switch to English"}
+    >
+      {isEnglish ? "FL" : "EN"}
+    </button>
+  );
+
+  const loginLink = (
+    <Link className="login-link" href="/login" onClick={() => setIsOpen(false)}>
+      Login
+    </Link>
+  );
 
   return (
     <header ref={headerRef} className="site-header">
@@ -72,45 +94,33 @@ export function SiteHeader() {
       </nav>
 
       <div className="header-actions">
-        <button
-          type="button"
-          className="language-toggle"
-          onClick={() => setLanguage(isEnglish ? "tl" : "en")}
-          aria-label={isEnglish ? "Lumipat sa Filipino" : "Switch to English"}
-        >
-          {isEnglish ? "FL" : "EN"}
-        </button>
-
-        <Link
-          className="login-link"
-          href="/login"
-          onClick={() => setIsOpen(false)}
-        >
-          Login
-        </Link>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          className="menu-toggle"
-          onClick={() => setIsOpen((open) => !open)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label="Menu"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        {languageButton}
+        {loginLink}
       </div>
 
-      <nav
-        id="mobile-menu"
-        className={`mobile-menu${isOpen ? " is-open" : ""}`}
-        aria-label="Mobile navigation"
+      <button
+        ref={toggleRef}
+        type="button"
+        className="menu-toggle"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-expanded={isOpen}
+        aria-controls="mobile-menu"
+        aria-label="Menu"
       >
-        {renderLinks(true)}
-      </nav>
+        <span />
+        <span />
+        <span />
+      </button>
+
+      <div id="mobile-menu" className={`mobile-menu${isOpen ? " is-open" : ""}`}>
+        <nav className="mobile-menu-links" aria-label="Mobile navigation">
+          {renderLinks(true)}
+        </nav>
+        <div className="mobile-menu-actions">
+          {languageButton}
+          {loginLink}
+        </div>
+      </div>
     </header>
   );
 }

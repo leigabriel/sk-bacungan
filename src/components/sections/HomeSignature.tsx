@@ -5,7 +5,7 @@ export function HomeSignature() {
   return (
     <section className="home-signature" aria-labelledby="signature-title">
       <h2 className="sr-only" id="signature-title">
-        <T tl="Para sa kabataan ng Bacungan" en="For the youth of Bacungan" />
+        For the youth of Bacungan
       </h2>
 
       <p className="signature-intro" data-reveal>
@@ -17,11 +17,11 @@ export function HomeSignature() {
 
       <div className="signature-main" aria-hidden="true" data-reveal>
         <span>
-          <T tl="Kabataan" en="Youth" />
+          Youth
         </span>
         <PixelMark className="signature-mark" />
         <span>
-          <T tl="Muna" en="First" />
+          First
         </span>
       </div>
 
@@ -32,7 +32,7 @@ export function HomeSignature() {
         </div>
         <div className="signature-meta-block signature-meta-block-end">
           <span>
-            <T tl="Website ni" en="Website by" />
+            Website by
           </span>
           <span>Lei Gabriel</span>
         </div>

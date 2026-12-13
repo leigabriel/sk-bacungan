@@ -176,30 +176,64 @@
     animation: mobile-menu-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .mobile-menu a {
+  .mobile-menu-links a {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 0.9rem;
-    padding: 0.8rem 0;
+    padding: 0.65rem 0;
     font-family: var(--font-title);
     font-size: 1.6rem;
     line-height: 1;
   }
 
-  .mobile-menu a + a {
+  .mobile-menu-links a + a {
     border-top: 1px solid var(--line);
   }
 
-  .mobile-menu small {
+  .mobile-menu-links small {
     font-family: var(--font-body);
     font-size: 0.65rem;
     opacity: 0.55;
   }
 
-  .mobile-menu a.is-active small {
+  .mobile-menu-links a.is-active small {
     color: #c2560c;
     opacity: 1;
+  }
+
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    padding: 0.75rem 0 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-menu-actions .language-toggle,
+  .mobile-menu-actions .login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.9rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: none;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .mobile-menu-actions .language-toggle {
+    background: transparent;
+  }
+
+  .mobile-menu-actions .login-link {
+    background: var(--ink);
+    color: #f7f7f7;
   }
 }
 
@@ -212,16 +246,6 @@
 
 @media (max-width: 380px) {
   .site-brand {
-    padding: 0 0.7rem;
-    font-size: 0.85rem;
-  }
-
-  .header-actions {
-    gap: 0.2rem;
-  }
-
-  .login-link {
-    padding-inline: 0.3rem;
-    font-size: 0.72rem;
+    font-size: 0.9rem;
   }
 }

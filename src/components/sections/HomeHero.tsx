@@ -6,11 +6,11 @@ export function HomeHero() {
     <section className="home-hero" aria-labelledby="hero-title">
       <div className="hero-stack" data-intro>
         <p className="hero-layer hero-layer-back">
-          <T tl="Para sa" en="For the" />
+          For the
         </p>
         <HeroEmblem />
         <p className="hero-layer hero-layer-front">
-          <T tl="Kabataan" en="Youth" />
+          Youth
         </p>
       </div>
 
