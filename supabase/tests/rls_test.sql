@@ -68,8 +68,8 @@ select pg_temp.denied($q$update public.community_messages set status = 'resolved
 set local role anon;
 select pg_temp.act_as(null);
 select pg_temp.expect((select count(*) = 1 from public.announcements), 'visitor sees published only');
-select pg_temp.expect((select count(*) = 0 from public.profiles), 'visitor cannot list accounts');
-select pg_temp.expect((select count(*) = 0 from public.community_messages), 'visitor cannot read messages');
+select pg_temp.denied($q$select * from public.profiles$q$, 'visitor cannot list accounts');
+select pg_temp.denied($q$select * from public.community_messages$q$, 'visitor cannot read messages');
 insert into public.community_messages (name, email, message) values ('Guest', 'g@test.local', 'Hi');
 select pg_temp.denied($q$insert into public.community_messages (name, email, message, status)
   values ('G','g@x.y','m','resolved')$q$, 'visitor cannot set message status');

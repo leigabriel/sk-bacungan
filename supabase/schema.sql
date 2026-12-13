@@ -409,6 +409,36 @@ create policy admin_read on public.activity_logs for select to authenticated
   using (public.is_admin());
 
 -- ---------------------------------------------------------------------------
+-- API access. Newer Supabase projects do not expose new tables by themselves.
+-- These grants say what each role may attempt; the policies above pick the rows.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant execute on function public.is_admin(), public.is_active_user()
+  to anon, authenticated, service_role;
+
+grant select on
+  public.categories, public.announcements, public.blogs, public.sk_officials,
+  public.budgets, public.budget_allocations, public.projects,
+  public.financial_transactions, public.documents, public.site_settings
+  to anon;
+grant insert on public.community_messages to anon;
+
+grant select, insert, update, delete on
+  public.categories, public.announcements, public.blogs, public.sk_officials,
+  public.budgets, public.budget_allocations, public.projects,
+  public.financial_transactions, public.documents, public.community_messages
+  to authenticated;
+grant select, update on public.profiles, public.site_settings to authenticated;
+grant select on public.activity_logs to authenticated;
+
+grant all on
+  public.profiles, public.categories, public.announcements, public.blogs,
+  public.sk_officials, public.budgets, public.budget_allocations,
+  public.projects, public.financial_transactions, public.documents,
+  public.community_messages, public.site_settings, public.activity_logs
+  to service_role;
+
+-- ---------------------------------------------------------------------------
 -- Storage: public files (images and documents), written by admins only
 -- ---------------------------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
