@@ -33,7 +33,7 @@ export function Blogs() {
 
   return (
     <>
-      <header className="blog-head hero-gradient" data-intro>
+      <header className="blog-head hero-gradient">
         <p aria-hidden="true">({data?.posts.length ?? 0})</p>
         <h1>Blogs</h1>
       </header>

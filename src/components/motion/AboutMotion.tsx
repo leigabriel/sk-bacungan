@@ -14,43 +14,6 @@ export function AboutMotion() {
 
     const isDesktop = window.matchMedia("(min-width: 701px)").matches;
 
-    const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-    intro
-      .from(".about-kicker", {
-        x: -16,
-        autoAlpha: 0,
-        duration: 0.7,
-      })
-      .from(
-        ".about-hero-word",
-        {
-          clipPath: "inset(0 0 100% 0)",
-          yPercent: 14,
-          duration: 1.2,
-        },
-        0.05,
-      )
-      .from(
-        ".about-rule",
-        {
-          scaleX: 0,
-          transformOrigin: "left center",
-          duration: 0.9,
-          ease: "power2.inOut",
-        },
-        0.35,
-      )
-      .from(
-        ".about-hero-sub",
-        {
-          y: 18,
-          autoAlpha: 0,
-          duration: 0.8,
-        },
-        0.45,
-      );
-
     gsap.utils.toArray<HTMLElement>(".about-col").forEach((col, index) => {
       gsap.from(col, {
         x: isDesktop ? [0, 34, -22][index % 3] : 0,

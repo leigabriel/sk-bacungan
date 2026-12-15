@@ -92,21 +92,9 @@ a {
   clip-path: inset(50%);
 }
 
-.page-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 85;
-  background: #ffffff;
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .page-transition {
-    display: none;
   }
 
   *,

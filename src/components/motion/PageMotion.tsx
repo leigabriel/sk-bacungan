@@ -12,31 +12,15 @@ export function PageMotion() {
       return;
     }
 
-    const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+    // Only content further down the page animates. Anything already in view
+    // appears at once, so switching pages never fades.
+    const below = (element: HTMLElement) =>
+      element.getBoundingClientRect().top > window.innerHeight;
 
-    intro.from(".site-header", {
-      y: -12,
-      autoAlpha: 0,
-      duration: 0.7,
-      clearProps: "transform,opacity,visibility",
-    });
-
-    const introItems = gsap.utils.toArray<HTMLElement>("[data-intro]");
-    if (introItems.length > 0) {
-      intro.from(
-        introItems,
-        {
-          y: 28,
-          autoAlpha: 0,
-          duration: 0.9,
-          stagger: 0.09,
-          clearProps: "transform,opacity,visibility",
-        },
-        0.1,
-      );
-    }
-
-    gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
+    gsap.utils
+      .toArray<HTMLElement>("[data-reveal]")
+      .filter(below)
+      .forEach((element) => {
       gsap.from(element, {
         y: 28,
         autoAlpha: 0,
@@ -51,7 +35,10 @@ export function PageMotion() {
       });
     });
 
-    gsap.utils.toArray<HTMLElement>("[data-reveal-group]").forEach((group) => {
+    gsap.utils
+      .toArray<HTMLElement>("[data-reveal-group]")
+      .filter(below)
+      .forEach((group) => {
       gsap.from(group.children, {
         y: 24,
         autoAlpha: 0,
@@ -66,7 +53,6 @@ export function PageMotion() {
         },
       });
     });
-
   });
 
   return null;
