@@ -3,39 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import {
-  Activity,
-  Bell,
-  ChartBar,
-  DocumentText,
-  Grid,
-  Logout,
-  Menu,
-  Messages,
-  Setting,
-  SidebarLeft,
-  Users,
-  UserId,
-  Volume,
-  Wallet,
-} from "reicon-react";
+import { Bell, Grid, Logout, Menu, Setting, SidebarLeft } from "reicon-react";
+import { AdminSearch } from "@/components/admin/AdminSearch";
+import { adminGroups, adminSections } from "@/components/admin/sections";
 import type { Message } from "@/lib/database";
 import { fullName } from "@/lib/format";
 import { unwrap, useQuery } from "@/lib/query";
 import { signOut, useSession } from "@/lib/session";
-
-const sections = [
-  { href: "/admin", label: "Overview", Icon: Grid },
-  { href: "/admin/announcements", label: "Announcements", Icon: Volume },
-  { href: "/admin/transparency", label: "Transparency", Icon: Wallet },
-  { href: "/admin/officials", label: "SK Officials", Icon: UserId },
-  { href: "/admin/blogs", label: "Blogs and Articles", Icon: DocumentText },
-  { href: "/admin/residents", label: "Resident Management", Icon: Users },
-  { href: "/admin/community", label: "Community Management", Icon: Messages },
-  { href: "/admin/reports", label: "Reports and Analytics", Icon: ChartBar },
-  { href: "/admin/logs", label: "Activity Logs", Icon: Activity },
-  { href: "/admin/settings", label: "Settings", Icon: Setting },
-];
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -43,8 +17,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const current =
-    sections.find((section) => section.href === pathname) ?? sections[0];
+    adminSections.find((section) => section.href === pathname) ??
+    adminSections[0];
+  const isOverview = current.href === "/admin";
   const notify = profile?.notify_messages ?? false;
+  const name = profile ? fullName(profile) || "Admin" : "";
+  const initial = (profile?.first_name?.[0] ?? "A").toUpperCase();
 
   const unread = useQuery<Pick<Message, "id">[]>(
     async (client) =>
@@ -66,99 +44,135 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`admin${collapsed ? " is-collapsed" : ""}`}>
-      <aside
-        id="admin-sidebar"
-        className={`admin-sidebar${open ? " is-open" : ""}`}
-        data-lenis-prevent=""
-      >
-        <Link className="admin-brand" href="/">
-          <span>SK</span> <span className="admin-label">Bacungan Admin</span>
-        </Link>
-        <nav aria-label="Admin sections">
-          {sections.map(({ href, label, Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              title={label}
-              aria-current={href === current.href ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              <Icon size={20} aria-hidden="true" />
-              <span className="admin-label">{label}</span>
-            </Link>
-          ))}
-        </nav>
-        <button
-          type="button"
-          className="admin-collapse"
-          aria-pressed={collapsed}
-          onClick={() => setCollapsed((value) => !value)}
+      <div className="admin-frame">
+        <aside
+          id="admin-sidebar"
+          className={`admin-sidebar${open ? " is-open" : ""}`}
+          data-lenis-prevent=""
         >
-          <SidebarLeft size={20} aria-hidden="true" />
-          <span className="admin-label">Collapse</span>
-        </button>
-      </aside>
+          <Link className="admin-workspace" href="/" title="View website">
+            <span className="admin-logo" aria-hidden="true">
+              SK
+            </span>
+            <span className="admin-label">
+              <small>Admin panel</small>
+              <strong>SK Bacungan</strong>
+            </span>
+          </Link>
 
-      {open && (
-        <button
-          type="button"
-          className="admin-scrim"
-          aria-label="Close menu"
-          onClick={() => setOpen(false)}
-        />
-      )}
+          <div className="admin-groups">
+            {adminGroups.map((group) => (
+              <nav key={group.title} aria-label={group.title}>
+                <p className="admin-label">{group.title}</p>
+                {group.items.map(({ href, label, Icon }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    title={label}
+                    aria-current={href === current.href ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <Icon size={18} aria-hidden="true" />
+                    <span className="admin-label">{label}</span>
+                  </Link>
+                ))}
+              </nav>
+            ))}
+          </div>
 
-      <div className="admin-main">
-        <header className="admin-header">
           <button
             type="button"
-            className="icon-button admin-menu"
-            aria-expanded={open}
-            aria-controls="admin-sidebar"
-            aria-label="Menu"
-            onClick={() => setOpen((value) => !value)}
+            className="admin-collapse"
+            aria-pressed={collapsed}
+            onClick={() => setCollapsed((value) => !value)}
           >
-            <Menu size={20} aria-hidden="true" />
+            <SidebarLeft size={18} aria-hidden="true" />
+            <span className="admin-label">Collapse menu</span>
           </button>
-          <div className="admin-title">
-            <p>
-              <Link href="/admin">Admin</Link> / {current.label}
+
+          <Link className="admin-user" href="/admin/settings" title="Settings">
+            <span className="admin-avatar" aria-hidden="true">
+              {initial}
+            </span>
+            <span className="admin-label">
+              <strong>{name || "…"}</strong>
+              <small>Administrator</small>
+            </span>
+          </Link>
+        </aside>
+
+        {open && (
+          <button
+            type="button"
+            className="admin-scrim"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+          />
+        )}
+
+        <div className="admin-main">
+          <header className="admin-header">
+            <button
+              type="button"
+              className="icon-button admin-menu"
+              aria-expanded={open}
+              aria-controls="admin-sidebar"
+              aria-label="Menu"
+              onClick={() => setOpen((value) => !value)}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+            <p className="admin-crumbs">
+              <Link href="/admin">Admin</Link>
+              <span aria-hidden="true">›</span>
+              <b>{current.label}</b>
             </p>
-            <h1>{current.label}</h1>
+            <AdminSearch sections={adminSections} />
+            <Link
+              className="icon-button"
+              href="/admin/community"
+              aria-label={`${count} new messages`}
+              title="Messages"
+            >
+              <Bell size={20} aria-hidden="true" />
+              {count > 0 && <span className="badge">{count}</span>}
+            </Link>
+            <details className="admin-account" key={pathname}>
+              <summary className="icon-button" aria-label="Account menu">
+                {initial}
+              </summary>
+              <div>
+                <p>
+                  <strong>{name || "…"}</strong>
+                  <span>{profile?.email}</span>
+                </p>
+                <Link href="/admin/settings">
+                  <Setting size={18} aria-hidden="true" /> Settings
+                </Link>
+                <Link href="/">
+                  <Grid size={18} aria-hidden="true" /> View website
+                </Link>
+                <button type="button" onClick={() => signOut()}>
+                  <Logout size={18} aria-hidden="true" /> Sign out
+                </button>
+              </div>
+            </details>
+          </header>
+
+          <div className="admin-scroll" data-lenis-prevent="">
+            <main className="admin-content">
+              {!isOverview && (
+                <div className="admin-page-head">
+                  <div>
+                    <h1>{current.label}</h1>
+                    <p>{current.blurb}</p>
+                  </div>
+                </div>
+              )}
+              {children}
+            </main>
           </div>
-          <Link className="button admin-quick" href="/admin/announcements?new=1">
-            New announcement
-          </Link>
-          <Link
-            className="icon-button"
-            href="/admin/community"
-            aria-label={`${count} new messages`}
-          >
-            <Bell size={20} aria-hidden="true" />
-            {count > 0 && <span className="badge">{count}</span>}
-          </Link>
-          <details className="admin-account" key={pathname}>
-            <summary className="icon-button" aria-label="Account menu">
-              {profile?.first_name?.[0]?.toUpperCase() ?? "A"}
-            </summary>
-            <div>
-              <p>
-                <strong>{profile ? fullName(profile) || "Admin" : "…"}</strong>
-                <span>{profile?.email}</span>
-              </p>
-              <Link href="/admin/settings">
-                <Setting size={18} aria-hidden="true" /> Settings
-              </Link>
-              <Link href="/">
-                <Grid size={18} aria-hidden="true" /> View website
-              </Link>
-              <button type="button" onClick={() => signOut()}>
-                <Logout size={18} aria-hidden="true" /> Sign out
-              </button>
-            </div>
-          </details>
-        </header>
-        <main className="admin-content">{children}</main>
+        </div>
       </div>
     </div>
   );

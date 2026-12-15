@@ -260,7 +260,7 @@
   display: block;
   height: 0.5rem;
   border-radius: 0 4px 4px 0;
-  background: #2b3cc4;
+  background: var(--series-1, #2b3cc4);
 }
 
 .donut {
@@ -286,7 +286,7 @@
 }
 
 .donut-value {
-  stroke: #2b3cc4;
+  stroke: var(--series-1, #2b3cc4);
 }
 
 .donut p {

@@ -2,8 +2,14 @@
 
 import type { CSSProperties } from "react";
 
-/** Blue and red from the site gradient; checked for colour-blind separation. */
-export const SERIES_COLORS = ["#2b3cc4", "#d0343d"];
+/**
+ * Blue and red from the site gradient, checked for colour-blind separation.
+ * The admin dashboard overrides these variables with black and gray.
+ */
+export const SERIES_COLORS = [
+  "var(--series-1, #2b3cc4)",
+  "var(--series-2, #d0343d)",
+];
 
 type Format = (value: number) => string;
 const plain: Format = (value) => value.toLocaleString("en-PH");
@@ -90,7 +96,7 @@ export function SeriesChart({
                   <polyline
                     key={item.name}
                     fill="none"
-                    stroke={SERIES_COLORS[index]}
+                    style={{ stroke: SERIES_COLORS[index] }}
                     strokeWidth="2"
                     vectorEffect="non-scaling-stroke"
                     points={item.values

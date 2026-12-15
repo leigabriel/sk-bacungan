@@ -65,6 +65,7 @@ export type Budget = {
   total_amount: number;
   notes: string | null;
   published: boolean;
+  created_at: string;
 };
 
 export type Allocation = {
@@ -96,6 +97,7 @@ export type Transaction = {
   project_id: string | null;
   attachment_url: string | null;
   published: boolean;
+  created_at: string;
 };
 
 export type SkDocument = {
@@ -106,6 +108,7 @@ export type SkDocument = {
   description: string;
   file_url: string | null;
   published: boolean;
+  created_at: string;
 };
 
 export type Message = {

@@ -205,7 +205,9 @@ export default function AdminReports() {
             </tbody>
           </table>
         </div>
-        <p className="state">{rows.length} rows</p>
+        <p className="state">
+          {rows.length} {rows.length === 1 ? "row" : "rows"}
+        </p>
       </Async>
     </section>
   );
