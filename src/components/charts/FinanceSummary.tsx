@@ -7,11 +7,29 @@ import { fiscalYears, MONTHS, summarize, sum } from "@/lib/finance";
 import { money, shortMoney } from "@/lib/format";
 import type { Finances } from "@/lib/records";
 
+type FinanceSummaryProps = {
+  data: Finances;
+  /**
+   * Set these to let the page own the fiscal year, so its tables can follow
+   * the same selection. Without them the summary keeps its own.
+   */
+  year?: number;
+  years?: number[];
+  onYearChange?: (year: number) => void;
+};
+
 /** Totals and charts for a chosen fiscal year, shared by site and dashboard. */
-export function FinanceSummary({ data }: { data: Finances }) {
-  const years = fiscalYears(data.budgets, data.transactions);
+export function FinanceSummary({
+  data,
+  year: controlledYear,
+  years: controlledYears,
+  onYearChange,
+}: FinanceSummaryProps) {
+  const years = controlledYears ?? fiscalYears(data.budgets, data.transactions);
   const [chosen, setChosen] = useState<number | null>(null);
-  const year = chosen && years.includes(chosen) ? chosen : years[0];
+  const year =
+    controlledYear ?? (chosen && years.includes(chosen) ? chosen : years[0]);
+  const choose = onYearChange ?? setChosen;
 
   if (year === undefined) {
     return (
@@ -51,7 +69,7 @@ export function FinanceSummary({ data }: { data: Finances }) {
         Fiscal year
         <select
           value={year}
-          onChange={(event) => setChosen(Number(event.target.value))}
+          onChange={(event) => choose(Number(event.target.value))}
         >
           {years.map((item) => (
             <option key={item}>{item}</option>

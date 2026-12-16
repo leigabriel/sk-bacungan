@@ -11,7 +11,9 @@ export function thumbStyle(url: string | null) {
 /** Plain text preview of structured content. */
 export function preview(text: string, length = 160) {
   const plain = text
-    .replace(/^(## |- )/gm, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^(## |- |\d+\. )/gm, "")
     .replaceAll("**", "")
     .replace(/\s+/g, " ")
     .trim();

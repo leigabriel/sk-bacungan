@@ -15,6 +15,7 @@ export function Categories({
       table="categories"
       title="Categories"
       item="Category"
+      trash={false}
       where={["kind", kind]}
       fixed={{ kind }}
       order={{ column: "name", ascending: true }}

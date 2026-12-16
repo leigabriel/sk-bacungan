@@ -27,6 +27,14 @@ export const formatDate = (value: string | null | undefined) =>
 export const formatDateTime = (value: string) =>
   dateTimeFormat.format(new Date(value));
 
+/** "13:30:00" or "13:30" as "1:30 PM". */
+export function formatTime(value: string | null | undefined) {
+  if (!value) return "";
+  const [hours, minutes] = value.split(":").map(Number);
+  const suffix = hours >= 12 ? "PM" : "AM";
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${suffix}`;
+}
+
 /** Today as YYYY-MM-DD in the Philippines. */
 export const today = () =>
   new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Manila" });

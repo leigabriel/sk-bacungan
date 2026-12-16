@@ -316,3 +316,8 @@
 .list-title + .records {
   margin-top: 1rem;
 }
+
+/* Announcements: search and category filters sit between the header and list */
+.events-filter {
+  margin: 1.25rem 0 1.5rem;
+}

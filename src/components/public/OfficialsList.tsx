@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { T } from "@/components/T";
 import { RecordTable } from "@/components/pages/RecordTable";
-import { OfficialModal } from "@/components/public/OfficialModal";
+import { OfficialModal, termOf } from "@/components/public/OfficialModal";
 import { Async } from "@/components/ui/States";
 import type { Official } from "@/lib/database";
-import { formatDate } from "@/lib/format";
 import { useOfficials } from "@/lib/public";
 
 export function OfficialsList() {
@@ -36,7 +35,7 @@ export function OfficialsList() {
               official.full_name,
               official.position,
               official.committee || "—",
-              `${formatDate(official.term_start)} – ${formatDate(official.term_end)}`,
+              termOf(official) || "—",
             ],
             onSelect: () => setSelected(official),
           }))}

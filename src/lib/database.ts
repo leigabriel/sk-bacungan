@@ -1,4 +1,5 @@
 export type Role = "admin" | "resident";
+export type OfficialRole = "chairperson" | "member" | "secretary" | "treasurer";
 export type PublishStatus = "draft" | "published" | "archived";
 
 export type Profile = {
@@ -31,6 +32,18 @@ export type Announcement = {
   status: PublishStatus;
   published_at: string | null;
   created_at: string;
+  deleted_at: string | null;
+  is_event: boolean;
+  event_start_time: string | null;
+  event_end_time: string | null;
+  organizer: string | null;
+  registration_info: string | null;
+  registration_url: string | null;
+  contact_info: string | null;
+  author: string | null;
+  image_url: string | null;
+  expires_at: string | null;
+  event_status: "scheduled" | "cancelled";
 };
 
 export type Blog = {
@@ -44,6 +57,17 @@ export type Blog = {
   status: PublishStatus;
   published_at: string | null;
   created_at: string;
+  deleted_at: string | null;
+  slug: string | null;
+  author_name: string | null;
+  author_role: string | null;
+  image_alt: string | null;
+  image_caption: string | null;
+  image_credit: string | null;
+  seo_description: string | null;
+  featured: boolean;
+  related_project_id: string | null;
+  related_announcement_id: string | null;
 };
 
 export type Official = {
@@ -57,6 +81,12 @@ export type Official = {
   contact: string | null;
   sort_order: number;
   status: PublishStatus;
+  deleted_at: string | null;
+  role: OfficialRole | null;
+  bio: string | null;
+  responsibilities: string | null;
+  public_email: string | null;
+  profile_url: string | null;
 };
 
 export type Budget = {
@@ -66,6 +96,10 @@ export type Budget = {
   notes: string | null;
   published: boolean;
   created_at: string;
+  deleted_at: string | null;
+  source_of_funds: string | null;
+  approval_date: string | null;
+  resolution_url: string | null;
 };
 
 export type Allocation = {
@@ -73,6 +107,9 @@ export type Allocation = {
   budget_id: string;
   category: string;
   amount: number;
+  deleted_at: string | null;
+  expected_result: string | null;
+  abyip_reference: string | null;
 };
 
 export type Project = {
@@ -84,6 +121,16 @@ export type Project = {
   start_date: string | null;
   end_date: string | null;
   published: boolean;
+  deleted_at: string | null;
+  objectives: string | null;
+  location: string | null;
+  beneficiaries: string | null;
+  expected_output: string | null;
+  actual_output: string | null;
+  actual_expenditure: number | null;
+  allocation_id: string | null;
+  image_url: string | null;
+  document_url: string | null;
 };
 
 export type Transaction = {
@@ -98,6 +145,8 @@ export type Transaction = {
   attachment_url: string | null;
   published: boolean;
   created_at: string;
+  deleted_at: string | null;
+  payee: string | null;
 };
 
 export type SkDocument = {
@@ -109,6 +158,9 @@ export type SkDocument = {
   file_url: string | null;
   published: boolean;
   created_at: string;
+  deleted_at: string | null;
+  reporting_period: string | null;
+  reference_no: string | null;
 };
 
 export type Message = {

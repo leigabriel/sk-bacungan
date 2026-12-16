@@ -22,7 +22,21 @@ export function friendlyError(error: unknown) {
     code?: string;
     message?: string;
   };
-  if (code === "23505") return "A record with that value already exists.";
+  if (code === "23505") {
+    if (message?.includes("officials_single_seat_idx")) {
+      return "Another published official already holds that position. Archive or unpublish them first.";
+    }
+    if (message?.includes("blogs_slug_key")) {
+      return "Another article already uses that slug.";
+    }
+    if (message?.includes("budgets_fiscal_year_key")) {
+      return "A budget for that fiscal year already exists. Check Trash if you do not see it.";
+    }
+    if (message?.includes("budget_allocations_budget_id_category_key")) {
+      return "That budget already has an allocation with this category. Check Trash if you do not see it.";
+    }
+    return "A record with that value already exists. Check Trash if you do not see it.";
+  }
   if (code === "23514") return "One of the values is outside the allowed range.";
   if (code === "42501") return "You do not have permission to do that.";
   return message || "Something went wrong. Please try again.";

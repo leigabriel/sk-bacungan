@@ -786,6 +786,10 @@
   cursor: default;
 }
 
+.admin .records tbody tr.is-openable {
+  cursor: pointer;
+}
+
 .admin .records tbody tr:hover {
   background: var(--a-surface);
   color: inherit;
@@ -1180,4 +1184,59 @@
 
 .chart-grid > .panel {
   margin-top: 0;
+}
+
+/* Form sections and the editor's link and image helpers */
+.form-section {
+  margin: 0.4rem 0 0.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--a-line);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-group:first-child > .form-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.form-group > .form-section + .field {
+  margin-top: 0.5rem;
+}
+
+.editor-insert {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--a-line);
+  border-radius: 0.75rem;
+  background: var(--a-surface);
+}
+
+.editor-insert input {
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.editor-insert input[type="file"] {
+  padding: 0.45rem 0.6rem;
+}
+
+.record-view .markup {
+  min-width: 0;
+}
+
+.record-view dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

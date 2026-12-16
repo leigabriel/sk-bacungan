@@ -36,7 +36,8 @@ update public.profiles set role = 'admin' where email = 'admin@test.local';
 -- Admin creates content
 set local role authenticated;
 select pg_temp.act_as('00000000-0000-0000-0000-000000000001');
-insert into public.announcements (title, status) values ('Shown', 'published'), ('Hidden', 'draft');
+insert into public.announcements (title, body, status)
+  values ('Shown', 'Details', 'published'), ('Hidden', 'Details', 'draft');
 insert into public.budgets (fiscal_year, total_amount, published) values (2090, 100, false);
 insert into public.budget_allocations (budget_id, category, amount)
   select id, 'Sports', 50 from public.budgets where fiscal_year = 2090;
