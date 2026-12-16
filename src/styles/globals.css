@@ -9,6 +9,7 @@
 @import "./modal.css";
 @import "./data.css";
 @import "./admin.css";
+@import "./account.css";
 
 :root {
   --font-title: "Moraic", Impact, sans-serif;

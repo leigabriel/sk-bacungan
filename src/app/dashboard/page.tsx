@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/pages/PageShell";
-import { ResidentDashboard } from "@/components/resident/ResidentDashboard";
+import { AccountShell } from "@/components/resident/AccountShell";
 
 export const metadata: Metadata = {
   title: "My account — SK Barangay Bacungan",
@@ -8,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function DashboardPage() {
-  return (
-    <PageShell>
-      <ResidentDashboard />
-    </PageShell>
-  );
+  return <AccountShell />;
 }

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Bell, Grid, Logout, Menu, Setting, SidebarLeft } from "reicon-react";
 import { AdminSearch } from "@/components/admin/AdminSearch";
+import { NotifyPanel } from "@/components/admin/NotifyPanel";
 import { adminGroups, adminSections } from "@/components/admin/sections";
 import type { Message } from "@/lib/database";
 import { fullName } from "@/lib/format";
@@ -16,6 +17,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const { profile } = useSession();
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [alerts, setAlerts] = useState(false);
+  const closeAlerts = useCallback(() => setAlerts(false), []);
   const current =
     adminSections.find((section) => section.href === pathname) ??
     adminSections[0];
@@ -128,15 +131,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <b>{current.label}</b>
             </p>
             <AdminSearch sections={adminSections} />
-            <Link
+            <button
+              type="button"
               className="icon-button"
-              href="/admin/community"
-              aria-label={`${count} new messages`}
-              title="Messages"
+              aria-haspopup="dialog"
+              aria-expanded={alerts}
+              aria-label={`Notifications, ${count} new`}
+              title="Notifications"
+              onClick={() => setAlerts((value) => !value)}
             >
               <Bell size={20} aria-hidden="true" />
               {count > 0 && <span className="badge">{count}</span>}
-            </Link>
+            </button>
             <details className="admin-account" key={pathname}>
               <summary className="icon-button" aria-label="Account menu">
                 {initial}
@@ -158,6 +164,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
               </div>
             </details>
           </header>
+
+          {alerts && <NotifyPanel enabled={notify} onClose={closeAlerts} />}
 
           <div className="admin-scroll" data-lenis-prevent="">
             <main className="admin-content">
