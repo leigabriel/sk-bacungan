@@ -1,10 +1,10 @@
 /*
  * Toasts: small white cards that confirm what happened or explain what went
- * wrong. They slide up from the corner and carry the brand's ink, green and red.
+ * wrong. They slide down from the top-right corner and carry the brand's ink, green and red.
  */
 .toaster {
   position: fixed;
-  inset: auto 1.25rem 1.25rem auto;
+  inset: 1.25rem 1.25rem auto auto;
   z-index: 100;
   display: flex;
   width: min(24rem, calc(100vw - 2rem));
@@ -38,7 +38,7 @@
 
 @keyframes toast-in {
   from {
-    transform: translateY(1.5rem);
+    transform: translateY(-1.5rem);
   }
 }
 
@@ -90,7 +90,7 @@
 
 @media (max-width: 640px) {
   .toaster {
-    inset: auto 1rem 1rem 1rem;
+    inset: 1rem 1rem auto 1rem;
     width: auto;
   }
 }
