@@ -4,12 +4,14 @@ import { useState } from "react";
 import { DataTable } from "@/components/admin/DataTable";
 import { StatusPill } from "@/components/admin/ResourceManager";
 import { Modal } from "@/components/ui/Modal";
+import { Spinner } from "@/components/ui/Spinner";
 import { Async } from "@/components/ui/States";
 import type { Profile } from "@/lib/database";
 import { formatDate, fullName } from "@/lib/format";
-import { friendlyError, unwrap, useQuery } from "@/lib/query";
+import { unwrap, useQuery } from "@/lib/query";
 import { useSession } from "@/lib/session";
 import { db } from "@/lib/supabase/client";
+import { toast } from "@/lib/toast";
 
 export default function AdminResidents() {
   const { profile: me } = useSession();
@@ -17,7 +19,7 @@ export default function AdminResidents() {
   const [status, setStatus] = useState("");
   const [role, setRole] = useState("resident");
   const [selected, setSelected] = useState<Profile | null>(null);
-  const [failure, setFailure] = useState("");
+  const [workingId, setWorkingId] = useState<string | null>(null);
 
   const { data, error, loading, reload } = useQuery<Profile[]>(async (client) =>
     unwrap(
@@ -38,14 +40,23 @@ export default function AdminResidents() {
   );
 
   const toggle = async (row: Profile) => {
-    setFailure("");
+    if (workingId) return;
+    setWorkingId(row.id);
+    const next = row.status === "active" ? "inactive" : "active";
     const { data: changed, error: cause } = await db()
       .from("profiles")
       .update({ status: row.status === "active" ? "inactive" : "active" })
       .eq("id", row.id)
       .select("id");
+    setWorkingId(null);
     if (cause || !changed?.length) {
-      setFailure(friendlyError(cause ?? { message: "Nothing was changed." }));
+      toast.error(cause ?? "Nothing was changed. Please try again.");
+    } else {
+      toast.success(
+        next === "inactive"
+          ? "The account was deactivated."
+          : "The account was activated.",
+      );
     }
     setSelected(null);
     reload();
@@ -84,12 +95,6 @@ export default function AdminResidents() {
         </div>
       </header>
 
-      {failure && (
-        <p className="state is-error" role="alert">
-          {failure}
-        </p>
-      )}
-
       <Async
         loading={loading}
         error={error}
@@ -117,7 +122,12 @@ export default function AdminResidents() {
                 View
               </button>
               {row.id !== me?.id && (
-                <button type="button" onClick={() => toggle(row)}>
+                <button
+                  type="button"
+                  disabled={workingId !== null}
+                  onClick={() => toggle(row)}
+                >
+                  {workingId === row.id && <Spinner />}
                   {row.status === "active" ? "Deactivate" : "Activate"}
                 </button>
               )}

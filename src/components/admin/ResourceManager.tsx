@@ -6,11 +6,13 @@ import type { FieldDef, FieldValue } from "@/components/admin/Field";
 import { RecordForm, type Row } from "@/components/admin/RecordForm";
 import { RecordView } from "@/components/admin/RecordView";
 import { Modal } from "@/components/ui/Modal";
+import { Spinner } from "@/components/ui/Spinner";
 import { Async } from "@/components/ui/States";
 import { formatDateTime } from "@/lib/format";
-import { friendlyError, unwrap, useQuery } from "@/lib/query";
+import { unwrap, useQuery } from "@/lib/query";
 import { imagesInText, removeIfUnreferenced } from "@/lib/storage";
 import { db } from "@/lib/supabase/client";
+import { toast } from "@/lib/toast";
 
 type ResourceManagerProps<T extends Row> = {
   table: string;
@@ -72,7 +74,6 @@ export function ResourceManager<T extends Row>({
   const [purging, setPurging] = useState<T | null>(null);
   const [discarding, setDiscarding] = useState(false);
   const [working, setWorking] = useState(false);
-  const [notice, setNotice] = useState({ tone: "", text: "" });
   const dirty = useRef(false);
   const markDirty = useCallback((value: boolean) => {
     dirty.current = value;
@@ -103,7 +104,7 @@ export function ResourceManager<T extends Row>({
   }, [publishing]);
 
   const finish = (text: string) => {
-    setNotice({ tone: "success", text });
+    toast.success(text);
     setEditing(null);
     setRemoving(null);
     setPurging(null);
@@ -112,8 +113,7 @@ export function ResourceManager<T extends Row>({
     onChange?.();
   };
 
-  const fail = (failure: unknown) =>
-    setNotice({ tone: "error", text: friendlyError(failure) });
+  const fail = (failure: unknown) => toast.error(failure);
 
   /** One update by id. RLS filters silently, so no row back means no change. */
   const change = async (row: T, patch: Record<string, unknown>, done: string) => {
@@ -127,7 +127,7 @@ export function ResourceManager<T extends Row>({
     setWorking(false);
     if (failure || !changed?.length) {
       setRemoving(null);
-      return fail(failure ?? { message: "Nothing was changed." });
+      return fail(failure ?? "Nothing was changed. Please try again.");
     }
     finish(done);
   };
@@ -156,7 +156,7 @@ export function ResourceManager<T extends Row>({
     if (failure || !gone?.length) {
       setPurging(null);
       setRemoving(null);
-      return fail(failure ?? { message: "Nothing was deleted." });
+      return fail(failure ?? "Nothing was deleted. Please try again.");
     }
     // Uploaded files go too, but only the ones no other record still uses.
     const files = fields.flatMap((field) =>
@@ -312,15 +312,6 @@ export function ResourceManager<T extends Row>({
         </div>
       )}
 
-      {notice.text && (
-        <p
-          className={`state${notice.tone === "error" ? " is-error" : ""}`}
-          role="status"
-        >
-          {notice.text}
-        </p>
-      )}
-
       <Async
         loading={loading}
         error={error}
@@ -463,6 +454,7 @@ export function ResourceManager<T extends Row>({
               disabled={working}
               onClick={trash ? moveToTrash : () => erase(removing)}
             >
+              {working && <Spinner />}
               {working ? "Working…" : trash ? "Move to Trash" : "Delete"}
             </button>
           </div>
@@ -494,6 +486,7 @@ export function ResourceManager<T extends Row>({
               disabled={working}
               onClick={() => erase(purging)}
             >
+              {working && <Spinner />}
               {working ? "Deleting…" : "Delete permanently"}
             </button>
           </div>

@@ -1,17 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { RecordForm } from "@/components/admin/RecordForm";
 import { PasswordForm, ProfileForm } from "@/components/resident/AccountForms";
 import { Async } from "@/components/ui/States";
 import type { Settings } from "@/lib/database";
-import { friendlyError, unwrap, useQuery } from "@/lib/query";
+import { unwrap, useQuery } from "@/lib/query";
 import { refreshSession, signOut, useSession } from "@/lib/session";
 import { db } from "@/lib/supabase/client";
+import { toast } from "@/lib/toast";
 
 export default function AdminSettings() {
   const { profile } = useSession();
-  const [saved, setSaved] = useState("");
   const { data, error, loading, reload } = useQuery<Settings>(async (client) =>
     unwrap(await client.from("site_settings").select("*").single()),
   );
@@ -22,15 +21,13 @@ export default function AdminSettings() {
       .from("profiles")
       .update({ notify_messages: value })
       .eq("id", profile.id);
-    setSaved(cause ? friendlyError(cause) : "Notification preference saved.");
+    if (cause) toast.error(cause);
+    else toast.success("Your notification setting was saved.");
     refreshSession();
   };
 
   return (
     <>
-      <p className="state" role="status">
-        {saved}
-      </p>
       <div className="chart-grid">
         <section className="panel">
           <header className="panel-head">
@@ -55,7 +52,7 @@ export default function AdminSettings() {
                 table="site_settings"
                 row={{ ...data }}
                 onSaved={() => {
-                  setSaved("Platform settings saved.");
+                  toast.success("The website settings were saved.");
                   reload();
                 }}
                 fields={[

@@ -4,18 +4,20 @@ import { useState, type FormEvent } from "react";
 import { DataTable } from "@/components/admin/DataTable";
 import { StatusPill } from "@/components/admin/ResourceManager";
 import { Modal } from "@/components/ui/Modal";
+import { Spinner } from "@/components/ui/Spinner";
 import { Async } from "@/components/ui/States";
 import type { Message } from "@/lib/database";
 import { formatDateTime } from "@/lib/format";
-import { friendlyError, unwrap, useQuery } from "@/lib/query";
+import { unwrap, useQuery } from "@/lib/query";
 import { db } from "@/lib/supabase/client";
+import { toast } from "@/lib/toast";
 
 const statuses = ["new", "in_review", "resolved", "archived"] as const;
 
 export default function AdminCommunity() {
   const [status, setStatus] = useState("");
   const [selected, setSelected] = useState<Message | null>(null);
-  const [failure, setFailure] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const { data, error, loading, reload } = useQuery<Message[]>(async (client) =>
     unwrap(
@@ -30,8 +32,9 @@ export default function AdminCommunity() {
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!selected) return;
+    if (!selected || busy) return;
     const form = new FormData(event.currentTarget);
+    setBusy(true);
     const { data: changed, error: cause } = await db()
       .from("community_messages")
       .update({
@@ -40,22 +43,25 @@ export default function AdminCommunity() {
       })
       .eq("id", selected.id)
       .select("id");
+    setBusy(false);
     if (cause || !changed?.length) {
-      return setFailure(
-        friendlyError(cause ?? { message: "Nothing was changed." }),
-      );
+      return toast.error(cause ?? "Nothing was changed. Please try again.");
     }
+    toast.success("The message was updated.");
     setSelected(null);
     reload();
   };
 
   const remove = async () => {
-    if (!selected) return;
+    if (!selected || busy) return;
+    setBusy(true);
     const { error: cause } = await db()
       .from("community_messages")
       .delete()
       .eq("id", selected.id);
-    if (cause) return setFailure(friendlyError(cause));
+    setBusy(false);
+    if (cause) return toast.error(cause);
+    toast.success("The message was deleted.");
     setSelected(null);
     reload();
   };
@@ -122,10 +128,7 @@ export default function AdminCommunity() {
             actions={(row) => (
               <button
                 type="button"
-                onClick={() => {
-                  setFailure("");
-                  setSelected(row);
-                }}
+                onClick={() => setSelected(row)}
               >
                 Review
               </button>
@@ -162,15 +165,16 @@ export default function AdminCommunity() {
                 defaultValue={selected.admin_note ?? ""}
               />
             </label>
-            {failure && (
-              <p className="modal-note is-error" role="alert">
-                {failure}
-              </p>
-            )}
-            <button type="submit" className="modal-submit">
-              Save
+            <button type="submit" className="modal-submit" disabled={busy}>
+              {busy && <Spinner />}
+              {busy ? "Saving…" : "Save"}
             </button>
-            <button type="button" className="button is-danger" onClick={remove}>
+            <button
+              type="button"
+              className="button is-danger"
+              disabled={busy}
+              onClick={remove}
+            >
               Delete message
             </button>
           </form>

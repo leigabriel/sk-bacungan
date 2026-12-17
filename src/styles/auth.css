@@ -206,23 +206,6 @@
   cursor: pointer;
 }
 
-.auth-notice {
-  margin: 0;
-  padding: 0.7rem 0.9rem;
-  border-radius: 0.75rem;
-  font-size: 0.82rem;
-}
-
-.auth-notice.is-error {
-  background: #fdecee;
-  color: #9d1620;
-}
-
-.auth-notice.is-success {
-  background: #e9f6ec;
-  color: #14602b;
-}
-
 .auth-field input {
   width: 100%;
   min-height: 3rem;

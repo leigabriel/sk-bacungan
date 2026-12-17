@@ -10,6 +10,7 @@
 @import "./data.css";
 @import "./admin.css";
 @import "./account.css";
+@import "./toast.css";
 
 :root {
   --font-title: "Moraic", Impact, sans-serif;

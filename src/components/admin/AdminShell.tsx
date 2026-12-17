@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Bell, Grid, Logout, Menu, Setting, SidebarLeft } from "reicon-react";
 import { AdminSearch } from "@/components/admin/AdminSearch";
 import { NotifyPanel } from "@/components/admin/NotifyPanel";
+import { Spinner } from "@/components/ui/Spinner";
 import { adminGroups, adminSections } from "@/components/admin/sections";
 import type { Message } from "@/lib/database";
 import { fullName } from "@/lib/format";
@@ -19,6 +20,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [alerts, setAlerts] = useState(false);
   const closeAlerts = useCallback(() => setAlerts(false), []);
+  const [leaving, setLeaving] = useState(false);
   const current =
     adminSections.find((section) => section.href === pathname) ??
     adminSections[0];
@@ -158,8 +160,20 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <Link href="/">
                   <Grid size={18} aria-hidden="true" /> View website
                 </Link>
-                <button type="button" onClick={() => signOut()}>
-                  <Logout size={18} aria-hidden="true" /> Sign out
+                <button
+                  type="button"
+                  disabled={leaving}
+                  onClick={() => {
+                    setLeaving(true);
+                    void signOut();
+                  }}
+                >
+                  {leaving ? (
+                    <Spinner />
+                  ) : (
+                    <Logout size={18} aria-hidden="true" />
+                  )}{" "}
+                  {leaving ? "Signing out…" : "Sign out"}
                 </button>
               </div>
             </details>

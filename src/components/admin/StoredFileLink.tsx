@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { friendlyError } from "@/lib/query";
+import { Spinner } from "@/components/ui/Spinner";
+import { toast } from "@/lib/toast";
 import { isPrivateFile, signedUrl } from "@/lib/storage";
 import { safeUrl } from "@/lib/format";
 
@@ -13,28 +14,30 @@ export function StoredFileLink({
   value: string;
   label?: string;
 }) {
-  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   if (isPrivateFile(value)) {
     const open = async () => {
-      setError("");
+      if (busy) return;
+      setBusy(true);
       try {
         window.open(await signedUrl(value), "_blank", "noopener,noreferrer");
       } catch (cause) {
-        setError(friendlyError(cause));
+        toast.error(cause);
+      } finally {
+        setBusy(false);
       }
     };
     return (
       <>
-        <button type="button" className="text-button" onClick={open}>
-          {label} (private) ↗
+        <button
+          type="button"
+          className="text-button"
+          disabled={busy}
+          onClick={open}
+        >
+          {busy && <Spinner />} {label} (private) ↗
         </button>
-        {error && (
-          <small className="is-error" role="alert">
-            {" "}
-            {error}
-          </small>
-        )}
       </>
     );
   }

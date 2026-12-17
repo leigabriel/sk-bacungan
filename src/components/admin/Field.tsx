@@ -3,7 +3,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Markup } from "@/components/ui/Markup";
 import { safeUrl } from "@/lib/format";
-import { friendlyError } from "@/lib/query";
+import { Spinner } from "@/components/ui/Spinner";
+import { toast } from "@/lib/toast";
 import {
   isPrivateFile,
   signedUrl,
@@ -65,7 +66,6 @@ type FieldProps = {
 };
 
 function FileInput({ field, value, onChange, onBusy, onUploaded }: FieldProps) {
-  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const bucket: Bucket =
     field.bucket ?? (field.type === "image" ? "media" : "documents");
@@ -75,15 +75,15 @@ function FileInput({ field, value, onChange, onBusy, onUploaded }: FieldProps) {
 
   const choose = async (file: File | undefined) => {
     if (!file) return;
-    setError("");
     setBusy(true);
     onBusy(true);
     try {
       const stored = await upload(bucket, file);
       onUploaded?.(stored);
       onChange(stored);
+      toast.success("The file was uploaded.");
     } catch (cause) {
-      setError(friendlyError(cause));
+      toast.error(cause);
     } finally {
       setBusy(false);
       onBusy(false);
@@ -92,11 +92,10 @@ function FileInput({ field, value, onChange, onBusy, onUploaded }: FieldProps) {
 
   // A private file has no public link; ask for a short-lived one when opened.
   const openPrivate = async () => {
-    setError("");
     try {
       window.open(await signedUrl(text), "_blank", "noopener,noreferrer");
     } catch (cause) {
-      setError(friendlyError(cause));
+      toast.error(cause);
     }
   };
 
@@ -114,10 +113,9 @@ function FileInput({ field, value, onChange, onBusy, onUploaded }: FieldProps) {
         />
       </label>
       <small>{uploadRules[bucket].label}</small>
-      {busy && <small role="status">Uploading…</small>}
-      {error && (
-        <small className="is-error" role="alert">
-          {error}
+      {busy && (
+        <small className="field-busy" role="status">
+          <Spinner /> Uploading…
         </small>
       )}
       {(url || privateFile) && (
@@ -159,7 +157,6 @@ function ContentEditor({ field, value, onChange, onBusy, onUploaded }: FieldProp
   const [linkUrl, setLinkUrl] = useState("");
   const [image, setImage] = useState({ alt: "", caption: "", credit: "", url: "" });
   const [uploading, setUploading] = useState(false);
-  const [problem, setProblem] = useState("");
   const text = value as string;
 
   const insert = (before: string, after = "") => {
@@ -180,8 +177,7 @@ function ContentEditor({ field, value, onChange, onBusy, onUploaded }: FieldProp
   };
 
   const addLink = () => {
-    setProblem("");
-    if (!safeUrl(linkUrl)) return setProblem("Enter a link that starts with https://");
+    if (!safeUrl(linkUrl)) return toast.error("Enter a link that starts with https://");
     append(`[${linkText.trim() || linkUrl}](${linkUrl.trim()})`);
     setPanel(null);
     setLinkText("");
@@ -190,7 +186,6 @@ function ContentEditor({ field, value, onChange, onBusy, onUploaded }: FieldProp
 
   const choosePicture = async (file: File | undefined) => {
     if (!file) return;
-    setProblem("");
     setUploading(true);
     onBusy(true);
     try {
@@ -198,7 +193,7 @@ function ContentEditor({ field, value, onChange, onBusy, onUploaded }: FieldProp
       onUploaded?.(stored);
       setImage((current) => ({ ...current, url: stored }));
     } catch (cause) {
-      setProblem(friendlyError(cause));
+      toast.error(cause);
     } finally {
       setUploading(false);
       onBusy(false);
@@ -206,9 +201,8 @@ function ContentEditor({ field, value, onChange, onBusy, onUploaded }: FieldProp
   };
 
   const addImage = () => {
-    setProblem("");
-    if (!image.url) return setProblem("Choose a picture first.");
-    if (!image.alt.trim()) return setProblem("Describe the picture for screen readers.");
+    if (!image.url) return toast.error("Choose a picture first.");
+    if (!image.alt.trim()) return toast.error("Describe the picture for screen readers.");
     const note = [image.caption.trim(), image.credit.trim()].filter(Boolean).join(" | ");
     const clean = (part: string) => part.replace(/[\]"]/g, "");
     append(`![${clean(image.alt.trim())}](${image.url}${note ? ` "${clean(note)}"` : ""})`);
@@ -313,14 +307,10 @@ function ContentEditor({ field, value, onChange, onBusy, onUploaded }: FieldProp
             disabled={uploading || !image.url}
             onClick={addImage}
           >
+            {uploading && <Spinner />}
             {uploading ? "Uploading…" : "Insert image"}
           </button>
         </div>
-      )}
-      {problem && (
-        <small className="is-error" role="alert">
-          {problem}
-        </small>
       )}
 
       {preview ? (

@@ -14,6 +14,7 @@ import {
 import { useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { T } from "@/components/T";
 import { LegalLink } from "@/components/ui/LegalLink";
+import { Spinner } from "@/components/ui/Spinner";
 import {
   setLanguage,
   useDocumentLanguage,
@@ -22,6 +23,7 @@ import {
 import { friendlyError } from "@/lib/query";
 import { db } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { toast } from "@/lib/toast";
 
 type Mode = "login" | "register";
 
@@ -82,6 +84,12 @@ function authError(cause: unknown): Notice {
       "That email already has an account.",
     );
   }
+  if (/password should be at least/i.test(message)) {
+    return error(
+      "Dapat hindi bababa sa 8 character ang password.",
+      "Use a password of at least 8 characters.",
+    );
+  }
   if (/email not confirmed/i.test(message)) {
     return error(
       "Kumpirmahin muna ang iyong email.",
@@ -104,30 +112,35 @@ export function AuthScreen() {
   useDocumentLanguage(language);
 
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<Notice | null>(null);
+
+  const show = (notice: Notice) =>
+    notice.tone === "error"
+      ? toast.error({ tl: notice.tl, en: notice.en })
+      : toast.success({ tl: notice.tl, en: notice.en });
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (busy) return;
     const form = new FormData(event.currentTarget);
     const value = (name: string) => String(form.get(name) ?? "").trim();
     const password = String(form.get("password") ?? "");
 
     if (!isSupabaseConfigured) {
-      return setNotice(
+      return show(
         error(
-          "Hindi pa nakakonekta ang database.",
-          "The database is not connected yet.",
+          "Hindi pa magagamit ang login ngayon. Subukan muli mamaya.",
+          "Login is not available right now. Please try again later.",
         ),
       );
     }
     if (isRegister) {
       if (!value("first_name") || !value("last_name")) {
-        return setNotice(
+        return show(
           error("Ilagay ang iyong pangalan.", "Enter your name."),
         );
       }
       if (password.length < 8) {
-        return setNotice(
+        return show(
           error(
             "Dapat hindi bababa sa 8 character ang password.",
             "Use a password of at least 8 characters.",
@@ -135,14 +148,13 @@ export function AuthScreen() {
         );
       }
       if (password !== String(form.get("confirm"))) {
-        return setNotice(
+        return show(
           error("Hindi magkapareho ang password.", "Passwords do not match."),
         );
       }
     }
 
     setBusy(true);
-    setNotice(null);
     try {
       const auth = db().auth;
       const credentials = { email: value("email"), password };
@@ -161,7 +173,7 @@ export function AuthScreen() {
 
       if (!data.session) {
         setBusy(false);
-        return setNotice({
+        return show({
           tone: "success",
           tl: "Nagawa ang account. Kumpirmahin ang iyong email bago mag-login.",
           en: "Account created. Confirm your email before logging in.",
@@ -177,7 +189,7 @@ export function AuthScreen() {
       if (profile.status !== "active") {
         await auth.signOut();
         setBusy(false);
-        return setNotice(
+        return show(
           error(
             "Naka-deactivate ang account na ito. Lumapit sa SK.",
             "This account is deactivated. Please contact the SK.",
@@ -185,17 +197,17 @@ export function AuthScreen() {
         );
       }
 
-      setNotice({
+      show({
         tone: "success",
-        tl: "Matagumpay. Binubuksan ang iyong dashboard…",
-        en: "Success. Opening your dashboard…",
+        tl: "Matagumpay! Binubuksan ang iyong dashboard…",
+        en: "Welcome! Opening your dashboard…",
       });
       window.location.assign(
         returnPath() ?? (profile.role === "admin" ? "/admin" : "/dashboard"),
       );
     } catch (cause) {
       setBusy(false);
-      setNotice(authError(cause));
+      show(authError(cause));
     }
   };
 
@@ -255,8 +267,7 @@ export function AuthScreen() {
                 aria-pressed={mode === value}
                 onClick={() => {
                   setMode(value);
-                  setNotice(null);
-                }}
+                              }}
               >
                 {value === "login" ? "Login" : "Register"}
               </button>
@@ -321,16 +332,8 @@ export function AuthScreen() {
                 </div>
               </>
             )}
-            {notice && (
-              <p
-                className={`auth-notice is-${notice.tone}`}
-                role={notice.tone === "error" ? "alert" : "status"}
-              >
-                <T tl={notice.tl} en={notice.en} />
-              </p>
-            )}
             <button type="submit" className="auth-submit" disabled={busy}>
-              {busy && <span className="spinner" aria-hidden="true" />}
+              {busy && <Spinner />}
               {isRegister ? "Create account" : "Login"}
             </button>
           </form>

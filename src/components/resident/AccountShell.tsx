@@ -8,6 +8,7 @@ import { StatusPill } from "@/components/admin/ResourceManager";
 import { EventList } from "@/components/public/EventList";
 import { PasswordForm, ProfileForm } from "@/components/resident/AccountForms";
 import { MessageForm } from "@/components/ui/MessageForm";
+import { Spinner } from "@/components/ui/Spinner";
 import { Async } from "@/components/ui/States";
 import type { Message as MessageRow } from "@/lib/database";
 import { formatDateTime, fullName } from "@/lib/format";
@@ -33,6 +34,12 @@ export function AccountShell() {
   const [tab, setTab] = useState<TabId>("overview");
   const [open, setOpen] = useState(false);
   const closeMenu = useCallback(() => setOpen(false), []);
+  const [leaving, setLeaving] = useState(false);
+  const leave = () => {
+    if (leaving) return;
+    setLeaving(true);
+    void signOut();
+  };
 
   useEffect(() => {
     const sync = () => setTab(fromHash());
@@ -83,9 +90,10 @@ export function AccountShell() {
         <button
           type="button"
           className="account-signout"
-          onClick={() => signOut()}
+          disabled={leaving}
+          onClick={leave}
         >
-          <Logout size={18} aria-hidden="true" />
+          {leaving ? <Spinner /> : <Logout size={18} aria-hidden="true" />}
           <T tl="Mag-sign out" en="Sign out" />
         </button>
       </header>
@@ -128,9 +136,10 @@ export function AccountShell() {
           <button
             type="button"
             className="account-side-signout"
-            onClick={() => signOut()}
+            disabled={leaving}
+            onClick={leave}
           >
-            <Logout size={18} aria-hidden="true" />
+            {leaving ? <Spinner /> : <Logout size={18} aria-hidden="true" />}
             <T tl="Mag-sign out" en="Sign out" />
           </button>
         </aside>

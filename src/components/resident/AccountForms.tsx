@@ -2,31 +2,20 @@
 
 import { useState, type FormEvent } from "react";
 import type { Profile } from "@/lib/database";
-import { friendlyError } from "@/lib/query";
+import { Spinner } from "@/components/ui/Spinner";
 import { refreshSession } from "@/lib/session";
 import { db } from "@/lib/supabase/client";
-
-type Result = { error: boolean; text: string };
-const idle: Result = { error: false, text: "" };
-
-function Status({ result }: { result: Result }) {
-  return (
-    <p
-      className={`modal-note${result.error ? " is-error" : ""}`}
-      role="status"
-    >
-      {result.text}
-    </p>
-  );
-}
+import { toast } from "@/lib/toast";
 
 export function ProfileForm({ profile }: { profile: Profile }) {
-  const [result, setResult] = useState(idle);
+  const [busy, setBusy] = useState(false);
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (busy) return;
     const form = new FormData(event.currentTarget);
     const value = (name: string) => String(form.get(name) ?? "").trim();
+    setBusy(true);
     const { data, error } = await db()
       .from("profiles")
       .update({
@@ -37,13 +26,11 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       })
       .eq("id", profile.id)
       .select("id");
+    setBusy(false);
     if (error || !data?.length) {
-      return setResult({
-        error: true,
-        text: friendlyError(error ?? { message: "Your profile was not saved." }),
-      });
+      return toast.error(error ?? "Your profile could not be saved.");
     }
-    setResult({ error: false, text: "Profile saved." });
+    toast.success("Your profile was saved.");
     refreshSession();
   };
 
@@ -68,31 +55,32 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           />
         </label>
       ))}
-      <button type="submit" className="modal-submit">
-        Save profile
+      <button type="submit" className="modal-submit" disabled={busy}>
+        {busy && <Spinner />}
+        {busy ? "Saving…" : "Save profile"}
       </button>
-      <Status result={result} />
     </form>
   );
 }
 
 export function PasswordForm() {
-  const [result, setResult] = useState(idle);
+  const [busy, setBusy] = useState(false);
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (busy) return;
     const element = event.currentTarget;
     const form = new FormData(element);
     const password = String(form.get("password"));
     if (password !== form.get("confirm")) {
-      return setResult({ error: true, text: "Passwords do not match." });
+      return toast.error("The two passwords do not match.");
     }
+    setBusy(true);
     const { error } = await db().auth.updateUser({ password });
-    if (error) {
-      return setResult({ error: true, text: friendlyError(error) });
-    }
+    setBusy(false);
+    if (error) return toast.error(error);
     element.reset();
-    setResult({ error: false, text: "Password changed." });
+    toast.success("Your password was changed.");
   };
 
   return (
@@ -117,10 +105,10 @@ export function PasswordForm() {
           autoComplete="new-password"
         />
       </label>
-      <button type="submit" className="modal-submit">
-        Change password
+      <button type="submit" className="modal-submit" disabled={busy}>
+        {busy && <Spinner />}
+        {busy ? "Saving…" : "Change password"}
       </button>
-      <Status result={result} />
     </form>
   );
 }

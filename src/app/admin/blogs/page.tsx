@@ -37,7 +37,7 @@ export default function AdminBlogs() {
     },
     {
       name: "slug",
-      label: "Web address (slug)",
+      label: "Web address",
       maxLength: 80,
       help: "Lower-case words joined by hyphens. Left empty, it is made from the title.",
     },
@@ -122,7 +122,7 @@ export default function AdminBlogs() {
         validate={(values) => {
           const slug = String(values.slug ?? "").trim();
           if (slug && !/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(slug)) {
-            return "The slug can use letters, numbers, and single hyphens only.";
+            return "The web address can use letters, numbers, and single hyphens only.";
           }
           if (values.status === "published") {
             if (!String(values.body).trim()) {

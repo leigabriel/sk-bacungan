@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { T } from "@/components/T";
+import { Spinner } from "@/components/ui/Spinner";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 type AsyncProps = {
@@ -24,8 +25,8 @@ export function Async({
     return (
       <p className="state">
         <T
-          tl="Hindi pa nakakonekta ang database."
-          en="The database is not connected yet."
+          tl="Hindi pa magamit ang bahaging ito. Bumalik mamaya."
+          en="This section is not available right now. Please check back soon."
         />
       </p>
     );
@@ -44,8 +45,8 @@ export function Async({
   }
   if (loading && empty) {
     return (
-      <p className="state" role="status">
-        <span className="spinner" aria-hidden="true" />
+      <p className="state is-loading" role="status">
+        <Spinner large />
         <T tl="Naglo-load…" en="Loading…" />
       </p>
     );

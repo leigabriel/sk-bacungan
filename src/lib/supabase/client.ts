@@ -11,7 +11,7 @@ let client: SupabaseClient | null = null;
 /** Browser client. Access is limited by Row Level Security, not by the app. */
 export function db(): SupabaseClient {
   if (!isSupabaseConfigured) {
-    throw new Error("The database is not connected yet.");
+    throw new Error("The service is not available right now.");
   }
   client ??= createBrowserClient(supabaseUrl, supabaseKey);
   return client;

@@ -2,9 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { T } from "@/components/T";
+import { Spinner } from "@/components/ui/Spinner";
 import { fullName } from "@/lib/format";
-import { friendlyError } from "@/lib/query";
 import { useSession } from "@/lib/session";
+import { toast } from "@/lib/toast";
 import { db } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
@@ -12,17 +13,14 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 export function MessageForm({ onSent }: { onSent?: () => void }) {
   const { profile } = useSession();
   const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState("");
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const element = event.currentTarget;
     const form = new FormData(element);
     const value = (name: string) => String(form.get(name) ?? "").trim();
+    if (busy) return;
     setBusy(true);
-    setSent(false);
-    setError("");
     const { error: failure } = await db()
       .from("community_messages")
       .insert({
@@ -32,9 +30,12 @@ export function MessageForm({ onSent }: { onSent?: () => void }) {
         message: value("message"),
       });
     setBusy(false);
-    if (failure) return setError(friendlyError(failure));
+    if (failure) return toast.error(failure);
     element.reset();
-    setSent(true);
+    toast.success({
+      tl: "Naipadala ang iyong mensahe. Salamat!",
+      en: "Your message was sent. Thank you!",
+    });
     onSent?.();
   };
 
@@ -42,8 +43,8 @@ export function MessageForm({ onSent }: { onSent?: () => void }) {
     return (
       <p className="modal-note">
         <T
-          tl="Hindi pa nakakonekta ang database, kaya hindi makapagpadala ng mensahe."
-          en="The database is not connected yet, so messages cannot be sent."
+          tl="Hindi pa makapagpadala ng mensahe ngayon. Subukan muli mamaya."
+          en="Messages cannot be sent right now. Please try again later."
         />
       </p>
     );
@@ -85,21 +86,13 @@ export function MessageForm({ onSent }: { onSent?: () => void }) {
         <textarea name="message" required rows={4} maxLength={2000} />
       </label>
       <button type="submit" className="modal-submit" disabled={busy}>
+        {busy && <Spinner />}
         {busy ? (
           <T tl="Ipinapadala…" en="Sending…" />
         ) : (
           <T tl="Ipadala" en="Send message" />
         )}
       </button>
-      <p className={`modal-note${error ? " is-error" : ""}`} role="status">
-        {error ||
-          (sent && (
-            <T
-              tl="Naipadala ang iyong mensahe."
-              en="Your message was sent."
-            />
-          ))}
-      </p>
     </form>
   );
 }

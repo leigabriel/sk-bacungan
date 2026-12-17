@@ -6,9 +6,10 @@ import {
   type FieldDef,
   type FieldValue,
 } from "@/components/admin/Field";
-import { friendlyError } from "@/lib/query";
+import { Spinner } from "@/components/ui/Spinner";
 import { imagesInText, removeIfUnreferenced } from "@/lib/storage";
 import { db } from "@/lib/supabase/client";
+import { toast } from "@/lib/toast";
 
 export type Row = {
   id: string | number;
@@ -97,7 +98,6 @@ export function RecordForm({
   const [values, setValues] = useState(initial);
   const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
   // Files uploaded in this form, so ones that end up unused can be cleaned up.
   const uploaded = useRef<string[]>([]);
   const saved = useRef(false);
@@ -124,9 +124,8 @@ export function RecordForm({
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (busy) return;
-    setError("");
     const problem = validate?.(values);
-    if (problem) return setError(problem);
+    if (problem) return toast.error(problem);
 
     const record: Record<string, unknown> = {};
     for (const field of fields) {
@@ -144,9 +143,9 @@ export function RecordForm({
         : query.update(record).eq("id", row.id)
     ).select("id");
     setBusy(false);
-    if (failure) return setError(friendlyError(failure));
+    if (failure) return toast.error(failure);
     // Row Level Security filters silently: no row back means nothing changed.
-    if (!data?.length) return setError("The record was not saved.");
+    if (!data?.length) return toast.error("The record could not be saved.");
 
     saved.current = true;
     // Files this record no longer points at: replaced ones and abandoned uploads.
@@ -193,11 +192,6 @@ export function RecordForm({
           />
         </div>
       ))}
-      {error && (
-        <p className="modal-note is-error" role="alert">
-          {error}
-        </p>
-      )}
       {onCancel ? (
         <div className="modal-actions">
           {onCancel && (
@@ -215,6 +209,7 @@ export function RecordForm({
             className="modal-submit"
             disabled={busy || uploading}
           >
+            {busy && <Spinner />}
             {busy ? "Saving…" : "Save"}
           </button>
         </div>
@@ -224,7 +219,8 @@ export function RecordForm({
           className="modal-submit"
           disabled={busy || uploading}
         >
-          {busy ? "Saving…" : "Save"}
+          {busy && <Spinner />}
+            {busy ? "Saving…" : "Save"}
         </button>
       )}
     </form>

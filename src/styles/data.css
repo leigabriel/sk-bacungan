@@ -14,12 +14,53 @@
 }
 
 .spinner {
+  display: inline-block;
+  flex: none;
   width: 1rem;
   height: 1rem;
   border: 2px solid var(--line);
   border-top-color: var(--ink);
   border-radius: 999px;
   animation: spin 700ms linear infinite;
+}
+
+.spinner.is-large {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-width: 3px;
+}
+
+/* On dark buttons the circle turns light. */
+:is(.modal-submit, .button, .auth-submit, .account-save) .spinner {
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+}
+
+:is(.button.is-quiet, .button.is-danger) .spinner {
+  border-color: var(--line);
+  border-top-color: var(--ink);
+}
+
+:is(.modal-submit, .button, .auth-submit):disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+/* A loading panel: a larger circle with a short label under it. */
+.state.is-loading {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 9rem;
+  margin: 0;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1800ms;
+  }
 }
 
 @keyframes spin {
@@ -351,4 +392,15 @@
   border-radius: 999px;
   background: #ffffff;
   font: inherit;
+}
+
+.field-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+:is(.account-signout, .account-side-signout, .admin-account button):disabled {
+  cursor: progress;
+  opacity: 0.75;
 }
